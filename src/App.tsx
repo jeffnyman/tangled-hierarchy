@@ -1,18 +1,35 @@
+import { HomePage } from './components/layout/HomePage'
+import { LearnExploreLayout } from './components/layout/LearnExploreLayout'
+import { SiteHeader } from './components/layout/SiteHeader'
+import { MiuSandbox } from './components/sandboxes/miu/MiuSandbox'
+import MiuGuide from './content/miu/guide.mdx'
+import { useHashPath } from './router'
+
 export function App() {
+  const path = useHashPath()
+
   return (
-    <main className="mx-auto max-w-2xl px-6 py-24 font-serif text-stone-900">
-      <h1 className="text-4xl font-semibold tracking-tight">GEB Interactive Lab</h1>
-      <p className="mt-6 text-lg leading-relaxed text-stone-700">
-        A place to play with the formal systems from Douglas Hofstadter's{' '}
-        <cite>Gödel, Escher, Bach</cite>, and to understand why they matter.
-      </p>
-      <p className="mt-4 text-lg leading-relaxed text-stone-700">
-        Nothing to play with just yet. The MIU-system is up first.
-      </p>
-      <p className="mt-12 text-sm text-stone-500">
-        This is an independent companion to the book. It isn't affiliated with or endorsed by the
-        author or the publisher.
-      </p>
-    </main>
+    <div className="min-h-screen bg-stone-50">
+      <SiteHeader path={path} />
+      <Page path={path} />
+    </div>
   )
+}
+
+function Page({ path }: { path: string }) {
+  switch (path) {
+    case '/':
+      return <HomePage />
+    case '/miu':
+      return <LearnExploreLayout learn={<MiuGuide />} explore={<MiuSandbox />} />
+    default:
+      return (
+        <main className="mx-auto max-w-2xl px-6 py-16 font-serif text-stone-900">
+          <h1 className="text-3xl font-semibold">Nothing Here</h1>
+          <p className="mt-4 text-lg text-stone-700">
+            That page doesn't exist. <a href="#/" className="text-sky-800 underline">Head back to the start</a>.
+          </p>
+        </main>
+      )
+  }
 }

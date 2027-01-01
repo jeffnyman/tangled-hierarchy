@@ -1,0 +1,91 @@
+import { RuleExample } from './RuleExample'
+
+# The MIU-System
+
+Here's a puzzle. You start with the string `MI`. You have four rules for changing one string into another. Can you make `MU`?
+
+That's it. That's the whole puzzle. It shows up in the first chapter of *Gödel, Escher, Bach*, and it looks like the kind of thing you'd knock out in five minutes. (You won't. But let's not get ahead of ourselves.)
+
+## Three Symbols, One Freebie, Four Rules
+
+The system has exactly three symbols: `M`, `I`, and `U`. A string is any run of those symbols.
+
+You get one string for free, and that's `MI`. It's called the **axiom**. Every other string has to be earned by applying a rule to a string you already have. Here are the rules.
+
+1. **If a string ends in `I`, you can add a `U` to the end.** <RuleExample from="MI" rule={1} />
+2. **If a string starts with `M`, you can double everything after the `M`.** <RuleExample from="MIU" rule={2} />
+3. **Anywhere three `I`'s sit in a row, you can replace them with a single `U`.** <RuleExample from="MIIII" rule={3} />
+4. **Anywhere two `U`'s sit in a row, you can drop them.** <RuleExample from="MUUI" rule={4} />
+
+Any string you can reach from the axiom this way is called a **theorem**, and the chain of steps that gets you there is its **derivation**.
+
+Two things are worth noticing before you start.
+
+First, the rules are permissions, not orders. Nothing says you *must* apply rule 3 just because you see three `I`'s. At every step, you choose. (That's why rule 3 gave two different answers up there. There were two places to apply it.)
+
+Second, the rules only care about what a string looks like. Nothing here *means* anything. `M` doesn't stand for something. `U` isn't shorthand. You're pushing shapes around according to a rulebook, and that's all you're doing. Hold on to that thought, because meaning is going to sneak in later in this lab, and it matters that it wasn't here at the start.
+
+## Go Play
+
+The sandbox has `MI` waiting for you. It lists every move you can legally make from wherever you are. Pick one and see what happens.
+
+I'd really encourage you to try for `MU` before you read on. Give it a few minutes. If you head down a path that isn't working, click any earlier step to go back to it and try something else. The sandbox remembers everything you've derived, branches and all.
+
+Go ahead. I'll wait.
+
+## What It's Like Inside
+
+So, how did that go?
+
+You probably noticed a few things. Rule 2 is the only way to get more `I`'s, but it doesn't hand them out one at a time. It doubles everything, and strings get long in a hurry. Rules 3 and 4 are the only ways to shrink a string. And you very likely ended up at something agonizingly close, like `MIU` or `MUI`, with one stubborn `I` that just wouldn't go away.
+
+Maybe you got suspicious. Maybe you got bored. Either one is interesting, because a computer would do neither.
+
+That's what the **Search from the inside** button is for. It does exactly what you were doing, minus the suspicion and the boredom. It tries every move from `MI`, then every move from each of those results, then every move from each of *those*, and so on, methodically, forever, or until it hits the limits you've set. Try it on `MUI` and it'll hand you a derivation. Now try it on `MU`.
+
+It comes back empty. But read what it actually says, because the wording is careful. It doesn't say `MU` can't be made. It says it looked at every string within its limits and `MU` wasn't there.
+
+Raise the limits and run it again. Same answer, just with more strings looked at. Here's the uncomfortable part: there's no limit you can set that changes the *kind* of answer you get. The collection of theorems never ends, so the search never finishes looking.
+
+**A search that comes up empty hasn't told you "no." It has only told you "not yet."**
+
+## Stepping Outside
+
+So stop making strings for a minute, and look at the strings you've made instead.
+
+Count the `I`'s. (The sandbox has been doing this for you all along, on every row.) The axiom has one. Now, what can each rule do to that count?
+
+- Rule 1 adds a `U`. The count of `I`'s doesn't change.
+- Rule 4 removes two `U`'s. The count of `I`'s doesn't change.
+- Rule 2 doubles the string, so it **doubles** the count.
+- Rule 3 swaps three `I`'s for a `U`, so it **lowers the count by three**.
+
+`MU` has no `I`'s at all. So to make it, you'd need to get the count from one down to zero. And zero is a multiple of 3.
+
+Can doubling ever turn a number that isn't a multiple of 3 into one that is? No. Doubling a number that leaves a remainder of 1 gives you one that leaves a remainder of 2, and doubling that puts you back at 1. Can subtracting three? No. That doesn't change the remainder at all.
+
+You start at one. One isn't a multiple of 3. Nothing the rules can do will ever make it one.
+
+**`MU` is not a theorem.**
+
+Think about what just happened. We didn't apply a single rule. We didn't find some clever derivation the search had missed. We stepped back, looked at the system as a whole, and noticed something about it that settles the question for good. No amount of searching would have gotten us there.
+
+It gets better. The test works in the other direction too. (I won't prove that part here, but this project's tests check it against a real search for every short string.) Any string that is an `M` followed by nothing but `I`'s and `U`'s, with a count of `I`'s that isn't a multiple of 3, is a theorem. Every single one.
+
+That means there's an instant, guaranteed test for whether *any* string is a theorem. That kind of test is called a **decision procedure**, and it's what the **Reason from the outside** button runs. Try it on `MU`. Then try it on something long and ugly, and compare how the two buttons handle it.
+
+## Why This Little Puzzle Matters
+
+There are two very different things you can do with a formal system.
+
+You can work **inside** it. You follow the rules, step by step, and produce theorems. This is mechanical. A machine can do it flawlessly and will never tire of it.
+
+Or you can step **outside** it. You notice patterns. You ask what the rules can and can't do. You reason *about* the system rather than *in* it. Nobody told you to do this with `MU`. At some point you just started wondering whether the thing was even possible. That's a remarkably natural thing for a person to do and, it turns out, a remarkably hard thing to pin down.
+
+The MIU-system is where *Gödel, Escher, Bach* first puts those two side by side, and the gap between them is the thread that runs through the entire book. Here's the question it sets up: is everything that's true about a system reachable from inside that system?
+
+For the MIU-system, we got lucky. One observation from outside gave us a complete answer, and a decision procedure to go with it. For systems strong enough to talk about arithmetic, things get a great deal stranger. That's where Gödel comes in, and that's where this lab is headed.
+
+One last thing to tuck away. Look at *how* we cracked this. We took a question about strings and answered it with a fact about numbers. The MIU-system knows nothing about numbers. It has no idea what a multiple of 3 is. And yet numbers turned out to be exactly the right tool for saying something true about it.
+
+That's not a coincidence. That move, turning statements about symbols into statements about numbers, is going to come back. And when it does, it's going to be the whole game.

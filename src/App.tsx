@@ -3,8 +3,10 @@ import { LearnExploreLayout } from './components/layout/LearnExploreLayout'
 import { SiteHeader } from './components/layout/SiteHeader'
 import { MiuSandbox } from './components/sandboxes/miu/MiuSandbox'
 import { PqSandbox } from './components/sandboxes/pq-tq/PqSandbox'
+import { TqSandbox } from './components/sandboxes/pq-tq/TqSandbox'
 import MiuGuide from './content/miu/guide.mdx'
 import PqGuide from './content/pq/guide.mdx'
+import TqGuide from './content/tq/guide.mdx'
 import { useHashPath } from './router'
 
 export function App() {
@@ -18,14 +20,18 @@ export function App() {
   )
 }
 
+// Each page gets its own key so that moving between systems starts the next
+// one fresh, rather than carrying one sandbox's state over into another's.
 function Page({ path }: { path: string }) {
   switch (path) {
     case '/':
       return <HomePage />
     case '/miu':
-      return <LearnExploreLayout learn={<MiuGuide />} explore={<MiuSandbox />} />
+      return <LearnExploreLayout key="miu" learn={<MiuGuide />} explore={<MiuSandbox />} />
     case '/pq':
-      return <LearnExploreLayout learn={<PqGuide />} explore={<PqSandbox />} />
+      return <LearnExploreLayout key="pq" learn={<PqGuide />} explore={<PqSandbox />} />
+    case '/tq':
+      return <LearnExploreLayout key="tq" learn={<TqGuide />} explore={<TqSandbox />} />
     default:
       return (
         <main className="mx-auto max-w-2xl px-6 py-16 font-serif text-stone-900">

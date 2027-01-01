@@ -25,6 +25,14 @@ export function HomePage() {
             Three more symbols that mean nothing at all, right up until you can't help reading them.
           </p>
         </li>
+        <li>
+          <a href="#/tq" className="text-lg font-semibold text-sky-800 underline">
+            The tq-system
+          </a>
+          <p className="mt-1 leading-relaxed text-stone-700">
+            Change one small thing about the pq-system's rule, and addition turns into multiplication.
+          </p>
+        </li>
       </ul>
       <p className="mt-6 leading-relaxed text-stone-700">More systems are on the way.</p>
 

@@ -5,6 +5,7 @@ interface SiteHeaderProps {
 const LINKS = [
   { path: '/miu', label: 'MIU-system' },
   { path: '/pq', label: 'pq-system' },
+  { path: '/tq', label: 'tq-system' },
 ] as const
 
 export function SiteHeader({ path }: SiteHeaderProps) {

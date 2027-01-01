@@ -1,15 +1,15 @@
 import { useState } from 'react'
+import { readTokens, type Interpretation } from '../../../systems/pq-tq/core/interpretation'
 import {
-  extend,
   pathTo,
-  read,
-  startFromAxiom,
-  type Interpretation,
-  type PqDerivationNode,
-} from '../../../systems/pq-tq/pq'
-import { PqStringView } from './PqStringView'
+  type DerivationNode,
+  type HyphenSystem,
+  type Operator,
+} from '../../../systems/pq-tq/core/system'
+import { HyphenStringView } from './HyphenStringView'
 
-interface PqBuilderProps {
+interface HyphenBuilderProps<Op extends Operator, S extends string> {
+  readonly system: HyphenSystem<Op, S>
   readonly interpretation: Interpretation | null
 }
 
@@ -18,29 +18,43 @@ const DEFAULT_LENGTH_CAP = 60
 const MIN_LENGTH_CAP = 10
 const MAX_LENGTH_CAP = 200
 
-export function PqBuilder({ interpretation }: PqBuilderProps) {
+export function HyphenBuilder<Op extends Operator, S extends string>({
+  system,
+  interpretation,
+}: HyphenBuilderProps<Op, S>) {
   const [x, setX] = useState(2)
-  const [current, setCurrent] = useState<PqDerivationNode>(() => startFromAxiom(2))
+  const [current, setCurrent] = useState<DerivationNode<S>>(() => system.startFromAxiom(2))
   const [lengthCap, setLengthCap] = useState(DEFAULT_LENGTH_CAP)
 
+  const headingId = `${system.name}-builder`
   const path = pathTo(current)
-  const next = extend(current)
+  const next = system.extend(current)
   const tooLong = next.ok && next.value.string.length > lengthCap
 
   function chooseAxiom(value: number) {
     if (!Number.isFinite(value)) return
     const chosen = Math.min(MAX_AXIOM, Math.max(1, Math.round(value)))
     setX(chosen)
-    setCurrent(startFromAxiom(chosen))
+    setCurrent(system.startFromAxiom(chosen))
   }
 
   return (
-    <section aria-labelledby="pq-builder" className="rounded-lg border border-stone-300 bg-white p-5">
-      <h2 id="pq-builder" className="text-sm font-semibold tracking-wide text-stone-500 uppercase">
+    <section aria-labelledby={headingId} className="rounded-lg border border-stone-300 bg-white p-5">
+      <h2 id={headingId} className="text-sm font-semibold tracking-wide text-stone-500 uppercase">
         Make a theorem
       </h2>
 
-      <label className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+      <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+        <dt className="text-stone-500">Axioms</dt>
+        <dd className="font-mono tracking-wider">{system.axiomPattern}</dd>
+        <dt className="text-stone-500">Rule</dt>
+        <dd>
+          <span className="font-mono tracking-wider">{system.rulePattern}</span>
+          <span className="block text-xs text-stone-600">{system.ruleSummary}</span>
+        </dd>
+      </dl>
+
+      <label className="mt-4 flex flex-wrap items-center gap-2 text-sm">
         Start from the axiom with
         <input
           type="number"
@@ -58,7 +72,11 @@ export function PqBuilder({ interpretation }: PqBuilderProps) {
       </p>
 
       <div aria-live="polite" className="mt-5 min-h-16 overflow-x-auto">
-        <PqStringView string={current.string} interpretation={interpretation} size="large" />
+        <HyphenStringView
+          tokens={system.tokenize(current.string)}
+          interpretation={interpretation}
+          size="large"
+        />
       </div>
 
       <div className="mt-3 flex flex-wrap gap-2 text-sm">
@@ -101,7 +119,8 @@ export function PqBuilder({ interpretation }: PqBuilderProps) {
                 <span className="block font-mono tracking-widest break-all">{node.string}</span>
                 <span className="block text-xs text-stone-500">
                   {node.step === 'axiom' ? `The axiom for x = ${x}` : 'The rule'}
-                  {interpretation && ` · “${read(node.string, interpretation)}”`}
+                  {interpretation &&
+                    ` · “${readTokens(system.tokenize(node.string), interpretation)}”`}
                 </span>
               </span>
             </button>

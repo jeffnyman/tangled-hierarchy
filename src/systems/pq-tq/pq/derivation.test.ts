@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { extend, pathTo, startFromAxiom, type PqDerivationNode } from './derivation'
+import { pathTo } from '../core/system'
+import { extend, startFromAxiom, type PqDerivationNode } from './system'
 
 function extendTimes(node: PqDerivationNode, times: number): PqDerivationNode {
   let current = node

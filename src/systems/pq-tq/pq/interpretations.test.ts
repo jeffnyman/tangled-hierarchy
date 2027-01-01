@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { decide } from './decide'
+import { decide } from './system'
 import {
   INTERPRETATIONS,
   interpretationById,
@@ -8,7 +8,7 @@ import {
   stringForClaim,
   stringForSum,
 } from './interpretations'
-import { formString, type PqString } from './strings'
+import { formString, type PqString } from './system'
 
 const pq = (text: string) => text as PqString
 

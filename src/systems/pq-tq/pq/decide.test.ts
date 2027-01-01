@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { decide, groupsAddUp } from './decide'
-import { extend, startFromAxiom } from './derivation'
-import { formString, type PqString } from './strings'
+import { decide, groupsAddUp } from './system'
+import { extend, startFromAxiom } from './system'
+import { formString, type PqString } from './system'
 
 const pq = (text: string) => text as PqString
 
@@ -26,7 +26,7 @@ describe('decide', () => {
     expect(decide(pq('--p--p--q------'))).toMatchObject({
       kind: 'not-a-theorem',
       reason: 'not-well-formed',
-      formError: { kind: 'extra-p' },
+      formError: { kind: 'extra-operator' },
     })
   })
 

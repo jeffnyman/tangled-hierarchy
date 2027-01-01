@@ -72,3 +72,8 @@
 .guide q {
   font-style: italic;
 }
+
+.guide a {
+  color: var(--color-sky-800);
+  text-decoration: underline;
+}

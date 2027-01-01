@@ -2,7 +2,10 @@ interface SiteHeaderProps {
   readonly path: string
 }
 
-const LINKS = [{ path: '/miu', label: 'MIU-system' }] as const
+const LINKS = [
+  { path: '/miu', label: 'MIU-system' },
+  { path: '/pq', label: 'pq-system' },
+] as const
 
 export function SiteHeader({ path }: SiteHeaderProps) {
   return (

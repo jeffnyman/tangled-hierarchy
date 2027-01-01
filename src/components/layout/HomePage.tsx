@@ -17,6 +17,14 @@ export function HomePage() {
             Three symbols, four rules, and one puzzle that can't be solved by following the rules.
           </p>
         </li>
+        <li>
+          <a href="#/pq" className="text-lg font-semibold text-sky-800 underline">
+            The pq-system
+          </a>
+          <p className="mt-1 leading-relaxed text-stone-700">
+            Three more symbols that mean nothing at all, right up until you can't help reading them.
+          </p>
+        </li>
       </ul>
       <p className="mt-6 leading-relaxed text-stone-700">More systems are on the way.</p>
 

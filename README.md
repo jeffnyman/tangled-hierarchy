@@ -30,7 +30,12 @@ Recursive sequences, Diagram G, and Typogenetics will slot in along the way.
 
 ## Where things stand
 
-The MIU-system is up and running. You can derive strings by hand, let a search hunt for a string on your behalf, and then see why no search was ever going to find `MU`. The rest of the list above is still to come.
+Two systems are up and running so far.
+
+- **The MIU-system.** Derive strings by hand, let a search hunt for a string on your behalf, and then see why no search was ever going to find `MU`.
+- **The pq-system.** Build theorems from any axiom, check whether any string is a theorem, and flip between different ways of reading the symbols to see where meaning comes from (and where it doesn't).
+
+The rest of the list above is still to come.
 
 ## Running it locally
 

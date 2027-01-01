@@ -1,0 +1,102 @@
+import { Axiom, Reading, RuleStep } from './Examples'
+
+# The pq-System
+
+The MIU-system made a point of meaning nothing. You pushed `M`'s, `I`'s, and `U`'s around according to a rulebook, and that was the whole story.
+
+This one is going to look like more of the same. Three symbols, a rule, no meaning. Except this time, I'm betting you won't be able to keep it that way. (Which is the point.)
+
+## Three Symbols, Endless Freebies, One Rule
+
+The symbols are `p`, `q`, and the hyphen, `-`.
+
+The MIU-system handed you exactly one axiom. This system hands you infinitely many, which means I can't just list them. What I can do is give you the pattern they all follow. That's called an **axiom schema**, and here it is.
+
+**`xp-qx-` is an axiom, whenever `x` is a run of hyphens.**
+
+Be a little careful with that `x`. It isn't a symbol of the system. It's a placeholder for "some hyphens," and it has to stand for the *same* hyphens both times it appears. So if `x` is two hyphens, you get the axiom <Axiom x={2} />. If `x` is three, you get <Axiom x={3} />. And so on, forever.
+
+There's just one rule.
+
+**If `xpyqz` is a theorem, where `x`, `y`, and `z` are runs of hyphens, then `xpy-qz-` is a theorem too.**
+
+In plain words: add one hyphen just before the `q`, and one more at the very end. <RuleStep from="--p-q---" />
+
+That's everything.
+
+## Go Play
+
+The sandbox starts you off with an axiom. Apply the rule a few times and watch what happens to the string. Then pick a different axiom and do it again.
+
+For now, leave **Read the symbols as** set to "Nothing at all." We'll get to that.
+
+While you're in there, here are two questions. Try to answer them *before* you reach for the checker.
+
+- Is `--p---q-----` a theorem?
+- Is `--p--q---` a theorem?
+
+## You Saw It, Didn't You?
+
+I'd put money on this: somewhere in there, you stopped seeing hyphens and started seeing numbers.
+
+Look at `--p---q-----` again. Two hyphens, three hyphens, five hyphens. Every theorem you made had that property. The first two groups add up to the third. And `--p--q---`? Two, two, three. Not a theorem, and you probably knew that without deriving a thing.
+
+Now go switch **Read the symbols as** to "Addition."
+
+Suddenly `p` is "plus," `q` is "equals," and every run of hyphens is a number. `--p---q-----` says <Reading of="--p---q-----" as="addition" />. Every single theorem reads as a true statement about addition. Every well-formed string that *isn't* a theorem reads as a false one.
+
+That gives you a decision procedure, just like the count of `I`'s did for the MIU-system. Count the hyphens and add.
+
+## The System Can Do This One Itself
+
+Here's a difference from the MIU-system that's worth slowing down for.
+
+With `MU`, the only way to settle the question was to step outside the system. Searching from the inside was hopeless. Why? Because two of the MIU rules make strings *shorter*. A short string might only be reachable by way of a much longer one, so there was never a safe place to stop looking.
+
+The pq-system's rule only ever makes strings longer.
+
+That changes everything. If a string is a theorem and it isn't an axiom, then it came from exactly one other string: the one with a hyphen removed from the middle group and a hyphen removed from the end. So run the rule backward. Then do it again. The string gets shorter every time, so this has to stop, and when it does you're looking at either an axiom or something that isn't one.
+
+That's exactly what the checker does, and it shows you the trail. Notice that there's no addition anywhere in that procedure. It uses the axiom schema and the rule and nothing else. This system can mechanically decide its own theorems with its own machinery. With the MIU-system, we had to bring in an idea from outside to do that.
+
+## So Where Did The Meaning Come From?
+
+Nobody told this system about addition. Go back and read the rule. It says to put a hyphen here and a hyphen there. That's all it knows how to do.
+
+And yet its theorems line up perfectly with true statements about adding numbers.
+
+"Line up" is the important part. Each symbol matches a word, and each theorem matches a truth. A correspondence like that between two different structures is called an **isomorphism**, and one of the central claims of *Gödel, Escher, Bach* is that this is where meaning comes from. Symbols mean something when the way they behave mirrors the way some piece of reality behaves.
+
+**You didn't put the meaning in. You found it.** And the only reason you trusted it is that it kept checking out, theorem after theorem.
+
+Now try something. Switch the reading to "Subtraction." Here `p` is "equals" and `q` is "taken from," so our old friend says <Reading of="--p---q-----" as="subtraction" />. That's true too. It's true for every theorem. So there isn't one correct meaning hiding in the symbols. There are at least two readings that work, and the system doesn't prefer either of them.
+
+Then switch to "Horses and apples." Now the same string says <Reading of="--p---q-----" as="nonsense" />.
+
+Here's the thing. As far as the system is concerned, there's nothing wrong with that reading. The rule works exactly as it did before. It's just that nothing in the world lines up with it. Any assignment of words to symbols is an interpretation. Only some of them are *meaningful*, and what makes the difference isn't in the system at all.
+
+## Where The Reading Gets Ahead Of Itself
+
+With "Addition" switched on, put this into the checker: `--p--p--q------`.
+
+It reads as <Reading of="--p--p--q------" as="addition" />. Which is true!
+
+It's also not a theorem. It isn't even well-formed. There are two `p`'s in it, and nothing in the axiom schema or the rule can ever produce a second `p`.
+
+This is an easy trap to fall into. Once you "know" the system is about addition, you start expecting it to know everything you know about addition. It doesn't. It knows how to add a hyphen in two places. That's the complete list.
+
+All the meaning here is something you're reading *off* the system. You can take a theorem and read it as a truth. You can't go the other way and mint a new theorem out of some truth you happen to know. Only the rule makes theorems.
+
+**The interpretation is a way of reading the system. It isn't a way of extending it.**
+
+## Why This Matters
+
+The MIU-system was about the difference between working inside a system and reasoning outside it. The pq-system is about the difference between **form** and **meaning**.
+
+A handful of symbols gets shuffled around by a rule that is completely blind to what those symbols might stand for. And the shuffling tracks the truth anyway. That's a startling thing when you sit with it for a minute. It's also the idea that all of formal mathematics rests on: you can capture truths about numbers with rules that know nothing about numbers.
+
+That sets up the big question. The pq-system captures one tiny sliver of arithmetic. Could a bigger system of the same kind capture all of it, so that every true statement about numbers is a theorem, and every theorem is a true statement about numbers?
+
+That's what this lab is building toward, and the answer is the reason the book exists.
+
+Up next is this system's sibling, the tq-system, which does for multiplication what this one does for addition. And multiplication, it turns out, is where things start to get interesting.

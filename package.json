@@ -1,0 +1,30 @@
+{
+  "name": "tangled-hierarchy",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "GEB Interactive Lab: working implementations and explanations of the formal systems in Gödel, Escher, Bach.",
+  "author": "Jeff Nyman",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

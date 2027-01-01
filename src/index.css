@@ -1,0 +1,6 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-mono: 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+}

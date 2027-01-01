@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { applyRule, axiom, isAxiom, undoRule } from './rules'
-import type { PqString } from './strings'
+import { applyRule, axiom, isAxiom, undoRule } from './system'
+import type { PqString } from './system'
 
 const pq = (text: string) => text as PqString
 
@@ -62,7 +62,7 @@ describe('undoRule', () => {
     const result = undoRule(pq('--p-q---'))
     expect(result.ok).toBe(false)
     if (!result.ok) {
-      expect(result.error.kind).toBe('nothing-to-remove')
+      expect(result.error.kind).toBe('nothing-to-undo')
       expect(result.error.message).toContain('between the p and the q')
     }
   })

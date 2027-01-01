@@ -1,5 +1,3 @@
-export * from './decide'
-export * from './derivation'
+export { pathTo } from '../core/system'
 export * from './interpretations'
-export * from './rules'
-export * from './strings'
+export * from './system'

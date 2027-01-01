@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { analyze, formString, parsePqString, tokenize, type PqString } from './strings'
+import { analyze, formString, parsePqString, tokenize, type PqString } from './system'
 
 const pq = (text: string) => text as PqString
 
@@ -67,11 +67,11 @@ describe('analyze', () => {
   })
 
   it.each([
-    ['---q--', 'no-p', 'This one has none'],
-    ['--p--p--q------', 'extra-p', 'This one has 2'],
+    ['---q--', 'no-operator', 'This one has none'],
+    ['--p--p--q------', 'extra-operator', 'This one has 2'],
     ['--p---', 'no-q', 'This one has none'],
     ['-p-q-q-', 'extra-q', 'This one has 2'],
-    ['-q-p-', 'q-before-p', 'the q is ahead of the p'],
+    ['-q-p-', 'q-before-operator', 'the q is ahead of the p'],
     ['p-q-', 'empty-group', 'nothing before the p'],
     ['-pq-', 'empty-group', 'nothing between the p and the q'],
     ['-p-q', 'empty-group', 'nothing after the q'],

@@ -1,0 +1,86 @@
+import { Axiom, Product, Reading, RuleStep } from './Examples'
+
+# The tq-System
+
+If you've been through [the pq-system](#/pq), this one is going to feel very familiar. That's on purpose. It has the same kind of symbols, the same kind of axiom schema, and a single rule. There's one small change to that rule.
+
+What I want you to watch for is how much that one small change buys. (And if you *haven't* been through the pq-system, start there. This guide leans on it.)
+
+## The System
+
+The symbols are `t`, `q`, and the hyphen, `-`.
+
+Here's the axiom schema.
+
+**`xt-qx` is an axiom, whenever `x` is a run of hyphens.**
+
+So if `x` is two hyphens, you get <Axiom x={2} />. If `x` is three, you get <Axiom x={3} />.
+
+And here's the rule.
+
+**If `xtyqz` is a theorem, where `x`, `y`, and `z` are runs of hyphens, then `xty-qzx` is a theorem too.**
+
+In plain words: add one hyphen just before the `q`, and a whole copy of `x` at the very end. <RuleStep from="--t-q--" />
+
+## Go Play
+
+You know the drill. Pick an axiom, apply the rule a few times, then pick another. Leave **Read the symbols as** on "Nothing at all" to start with.
+
+Two questions to answer before you reach for the checker:
+
+- Is `--t---q------` a theorem?
+- Is `--t--q-----` a theorem?
+
+## No Prizes For Guessing
+
+It's multiplication.
+
+Switch the reading on and `--t---q------` says <Reading of="--t---q------" as="multiplication" />. Meanwhile `--t--q-----` says <Reading of="--t--q-----" as="multiplication" />, which is false, and sure enough it's not a theorem.
+
+Everything you learned from the pq-system carries straight over.
+
+- **The meaning was found, not put in.** Theorems line up with true statements about multiplying, and that's an isomorphism. Nobody told the system.
+- **There's more than one reading that works.** Try "Division," where the same theorem says <Reading of="--t---q------" as="division" />. And the horses and apples are still available, and still useless.
+- **The system can decide its own theorems.** The rule only ever makes strings longer, so you can run it backward until it stops and see whether you've landed on an axiom. The checker shows you the trail.
+- **The reading can get ahead of the system.** Put `--t--t--q--------` in the checker. It reads as <Reading of="--t--t--q--------" as="multiplication" />. That's true, and it's nowhere close to being a theorem.
+
+So far, so familiar. Here's what's new.
+
+## Look At The Rule Again
+
+Put the two rules next to each other.
+
+- The pq-system: `xpyqz` becomes `xpy-qz-`
+- The tq-system: `xtyqz` becomes `xty-qzx`
+
+The only difference is what gets tacked onto the end. One system adds a single hyphen. The other adds a copy of `x`. That's it. That's the whole difference between addition and multiplication, as far as these two systems are concerned.
+
+Now read each rule as a statement about numbers.
+
+The pq rule says: if *x* plus *y* is *z*, then *x* plus one more than *y* is one more than *z*. Fair enough.
+
+The tq rule says: if *x* times *y* is *z*, then *x* times one more than *y* is *z* plus *x*.
+
+Think about that second one for a moment, because it's exactly how you'd explain multiplication to someone who only knew how to add. Two times four is two times three, plus another two. Multiplication is repeated addition, and the rule *is* that fact, written down in hyphens.
+
+What I find even better is that the system pulls this off without knowing what addition is, either. "Add `x`" is just "copy `x` onto the end." Sticking two runs of hyphens together gives you a run as long as both put together. The adding happens for free, as a side effect of how strings work.
+
+**A rule in a formal system can be a fact about numbers, frozen into a pattern of symbols.**
+
+## What Can't It Say?
+
+The tq-system can tell you that six is two times three. Here's a question the pq-system never raised.
+
+Six is a number you can make by multiplying two smaller numbers together. That makes it **composite**. Five isn't. You can't make five that way, which makes it **prime**.
+
+Can the tq-system tell you that five is prime?
+
+Look at what it would take. Every theorem of the tq-system is a positive statement. This times this equals that. There are exactly two theorems that end in five hyphens: <Product a={1} b={5} /> and <Product a={5} b={1} />. One times five, and five times one.
+
+The fact that five is prime isn't in either of those. It isn't in any theorem. It's in the theorems that *aren't there*: no theorem with two or more hyphens in each of its first two groups ends in five.
+
+The system never says so. It just fails to say otherwise.
+
+So here's where this is headed. Can you build a formal system out of what another one *doesn't* prove? Can the gaps in one system become the theorems of another?
+
+That turns out to be a much deeper question than it sounds, and it's the next stop in this lab. The book calls the idea **figure and ground**, and it's where these tidy little hyphen systems start to show their limits.

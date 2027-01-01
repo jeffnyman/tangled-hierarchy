@@ -60,10 +60,15 @@
   font-family: var(--font-mono);
   font-size: 0.9em;
   letter-spacing: 0.06em;
+  white-space: nowrap;
 }
 
 .guide .rule-example {
   display: block;
   margin-top: 0.3rem;
   color: var(--color-stone-600);
+}
+
+.guide q {
+  font-style: italic;
 }

@@ -1,0 +1,94 @@
+import { Num, Pair, Step } from './Examples'
+
+# The MIU-System, In Numbers
+
+At the end of [the MIU-system's guide](#/miu), I left you with a promise. We'd settled a question about strings by using a fact about numbers, and I said that move was going to come back and be the whole game.
+
+This is it coming back.
+
+Nothing on this page adds a new system. It's the same MIU-system, same axiom, same four rules. All I'm going to do is write it down differently. That sounds like nothing, and it turns out to be the hinge the rest of this lab swings on. (If you haven't been through the MIU-system yet, do that first. This page won't make much sense otherwise.)
+
+## Swap The Letters For Digits
+
+Write `3` wherever there's an `M`. Write `1` for `I`, and `0` for `U`.
+
+<Pair of="MUIIU" />
+
+That's all. The axiom `MI` becomes <Num of="MI" />. The string everyone wants, `MU`, becomes <Num of="MU" />.
+
+There's nothing special about 3, 1, and 0. They're the digits the book picks, and I've kept them so this lines up with it. Any three different digits would do the same job.
+
+So far this is just a costume change. A string of three kinds of mark has become a string of three other kinds of mark. But the new marks happen to be digits, and a row of digits is a number. Numbers come with something letters don't have, which is arithmetic.
+
+## What Happens To The Rules
+
+Take rule 1. In letters: if a string ends in `I`, you can add a `U` to the end.
+
+In digits, that's: if it ends in `1`, you can stick a `0` on the end. And you already know another name for sticking a zero on the end of a number.
+
+**If you've made a number that ends in 1, you can make ten times that number.**
+
+Read that again and notice what's missing. There's no mention of strings. No mention of symbols, or ends, or sticking anything anywhere. It's a statement about numbers and multiplication, and it does exactly what rule 1 does. <Step from="MI" rule={1} />
+
+The other three work the same way. They look worse, but only because pointing at the middle of a number takes more arithmetic than pointing at the end of it. Every power of ten you're about to see is there to say "the part to the left of here" or "the part to the right."
+
+**Rule 2** doubles everything after the `M`. In numbers: if you've made 3 × 10ᵐ + *n*, you can make 10ᵐ × (3 × 10ᵐ + *n*) + *n*. Shift the whole thing left to make room, then add the tail back on. <Step from="MIU" rule={2} />
+
+**Rule 3** swaps `III` for `U`. In numbers: if you've made *k* × 10ᵐ⁺³ + 111 × 10ᵐ + *n*, you can make *k* × 10ᵐ⁺¹ + *n*. <Step from="MIIII" rule={3} />
+
+**Rule 4** drops `UU`. In numbers: if you've made *k* × 10ᵐ⁺² + *n*, you can make *k* × 10ᵐ + *n*. <Step from="MIUU" rule={4} />
+
+(In rules 2, 3, and 4, *n* has to be smaller than 10ᵐ. That's what keeps *n* as "the part to the right" and stops it from spilling into the digits the rule is working on.)
+
+## Go Play
+
+The sandbox has the axiom waiting, written both ways. Every move you can make is listed twice on the same button: once as a rule on the string, and once as a rule on the number. Pick either description. It's one move.
+
+Build up a derivation and watch the two columns under **How you got here**. Then try something. Cover the left column with your hand and read only the right one.
+
+## Two Descriptions, One Thing
+
+With the left column covered, what are you looking at?
+
+It's a list of numbers. Each one comes from the one before by multiplying, adding, and shuffling powers of ten. Someone who had never heard of the MIU-system could be handed this as a puzzle in its own right: start at 31, here are four things you're allowed to do to a number, which numbers can you get to?
+
+Call the numbers you can get to the **MIU-producible numbers**. 31 is one. 310 is one. 31010 is one.
+
+That person would be doing number theory. They'd also, without knowing it, be doing the MIU-system. Move for move, there's no difference at all.
+
+And this isn't a trick that only works on MIU. The rules of a formal system are all of the same kind: find these symbols, put those in, take these out, copy that. Anything of that kind can be matched by arithmetic on digits, the way the four rules were here. It's more bookkeeping for a bigger system. It isn't a different idea.
+
+**Any formal system can be dressed up as a set of operations on numbers.**
+
+## The Puzzle, Restated
+
+So here are two questions.
+
+- Is `MU` a theorem of the MIU-system?
+- Is 30 an MIU-producible number?
+
+They're the same question. Answer one and you've answered the other. But look at what kind of question the second one is. It's not about symbols or rules or formal systems. It's about whether a particular number has a particular property, which puts it in the same family as "is 30 prime?" or "is 30 the sum of two squares?"
+
+The answer from outside carries over too, and it gets tidier on the way. We counted `I`'s and looked at the remainder on division by 3. In digits, each `I` is a 1, while the `M` contributes 3 and the `U`'s contribute nothing. So the digits of the number add up to something with the same remainder as the count of `I`'s. And here's an old schoolroom fact: a number and the sum of its digits always leave the same remainder when you divide by 3.
+
+Put those together and you don't have to count anything. **Just divide the number itself by 3.**
+
+31 is not a multiple of 3. None of the four operations can turn a number that isn't a multiple of 3 into one that is. And 30 is a multiple of 3.
+
+So 30 is not an MIU-producible number, which is the same as saying that `MU` is not a theorem. The **Is it MIU-producible?** panel will check any number you like.
+
+## Why This Is The Hinge
+
+Here's why I made you sit through a costume change.
+
+Suppose there were a formal system built for talking about numbers. Not a toy like the tq-system, which can only multiply, but one rich enough to say things like "30 is not an MIU-producible number," and to prove some of them.
+
+Then that system could say "`MU` is not a theorem of the MIU-system." Not in so many words. It would say it as a fact about 30. But it's the same fact. A system that was only ever meant to talk about numbers would be talking about a formal system.
+
+Now take one more step, and take it slowly.
+
+That system for talking about numbers is a formal system too. It has symbols. It has rules for pushing them around. So its strings can be turned into numbers, and its rules can be turned into arithmetic, exactly the way we just did for MIU.
+
+Which means it can talk about a formal system that happens to be itself.
+
+I'm going to leave that sitting there for now. The system I'm describing is Typographical Number Theory, and this lab is on its way to it. When we get there, the step you just took with three letters and four rules gets taken again at full size. It's a lot more bookkeeping. It isn't a different idea.

@@ -8,6 +8,7 @@ const LINKS = [
   { path: '/tq', label: 'tq-system' },
   { path: '/c-p', label: 'C- and P-systems' },
   { path: '/prop-calc', label: 'Propositional Calculus' },
+  { path: '/miu-numbers', label: 'MIU in numbers' },
 ] as const
 
 export function SiteHeader({ path }: SiteHeaderProps) {

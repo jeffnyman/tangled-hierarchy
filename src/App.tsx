@@ -2,11 +2,13 @@ import { HomePage } from './components/layout/HomePage'
 import { LearnExploreLayout } from './components/layout/LearnExploreLayout'
 import { SiteHeader } from './components/layout/SiteHeader'
 import { CpSandbox } from './components/sandboxes/c-p/CpSandbox'
+import { MiuNumbersSandbox } from './components/sandboxes/miu/MiuNumbersSandbox'
 import { MiuSandbox } from './components/sandboxes/miu/MiuSandbox'
 import { PropCalcSandbox } from './components/sandboxes/prop-calc/PropCalcSandbox'
 import { PqSandbox } from './components/sandboxes/pq-tq/PqSandbox'
 import { TqSandbox } from './components/sandboxes/pq-tq/TqSandbox'
 import CpGuide from './content/c-p/guide.mdx'
+import MiuNumbersGuide from './content/miu-numbers/guide.mdx'
 import MiuGuide from './content/miu/guide.mdx'
 import PropCalcGuide from './content/prop-calc/guide.mdx'
 import PqGuide from './content/pq/guide.mdx'
@@ -41,6 +43,14 @@ function Page({ path }: { path: string }) {
     case '/prop-calc':
       return (
         <LearnExploreLayout key="prop-calc" learn={<PropCalcGuide />} explore={<PropCalcSandbox />} />
+      )
+    case '/miu-numbers':
+      return (
+        <LearnExploreLayout
+          key="miu-numbers"
+          learn={<MiuNumbersGuide />}
+          explore={<MiuNumbersSandbox />}
+        />
       )
     default:
       return (

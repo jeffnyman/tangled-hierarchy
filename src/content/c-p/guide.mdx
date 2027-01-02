@@ -1,0 +1,147 @@
+import { CRule, Derivation, Says } from './Examples'
+
+# The C-System And The P-System
+
+[The tq-system](#/tq) left us with an awkward question. It can tell you that six is two times three. It can't tell you that five is prime. That fact isn't in any of its theorems. It's in the theorems that aren't there.
+
+So can the gaps in one system be turned into the theorems of another?
+
+This page takes two runs at that. The first one is easy. The second one is where it gets interesting. (This guide leans on the tq-system's, so start there if you haven't been through it.)
+
+## The C-System
+
+Forget primes for a moment and go after the **composite** numbers instead. Those are the ones you *can* make by multiplying two smaller numbers together.
+
+Take the tq-system, whole. Keep its symbols, its axioms, and its rule. Then add one new symbol, `C`, and one new rule.
+
+**If `x-ty-qz` is a theorem, where `x`, `y`, and `z` are runs of hyphens, then `Cz` is a theorem.**
+
+In plain words: find a tq theorem, copy its last run of hyphens, and put a `C` in front. <CRule from="--t---q------" />
+
+Look closely at that pattern, though. It's `x-ty-qz`, not `xtyqz`. There's a hyphen after the `x` and another after the `y`. Since `x` and `y` each stand for at least one hyphen, the rule is asking for **at least two hyphens** before the `t`, and at least two between the `t` and the `q`.
+
+Those two extra hyphens are doing real work. Without them, `-t-----q-----` would qualify, and five would count as composite on the grounds that it's one times five.
+
+Notice what kind of thing this is, too. It's a system built on top of another system. The C rule doesn't make tq theorems. It consumes them.
+
+## Go Play
+
+The sandbox starts on the C-system. The top panel is the tq builder you already know, with the C rule sitting underneath it. Whatever tq theorem you've made, the rule either takes it or tells you why it won't.
+
+Leave **Read runs of hyphens as numbers** off for now, and try two things.
+
+- Make `C------`.
+- Make `C-----`.
+
+Give the second one an honest try before you read on.
+
+## The Gaps
+
+You can't make `C-----`. Put it in the checker and it'll show you why. Every family of tq theorems that might have gotten you there steps right over five hyphens and keeps going.
+
+Now switch the reading on. `C------` says <Says of="C------" />, and that's true. `C-----` would say <Says of="C-----" />. That's false, and sure enough it's not a theorem. The isomorphism holds up again.
+
+Scroll down to **Theorems and gaps** in the sandbox. The filled boxes are the theorems: 4, 6, 8, 9, 10, and so on. The empty boxes are what's left over: 2, 3, 5, 7, 11.
+
+Those are the primes. They're sitting right there in plain sight, as holes.
+
+## The Tempting Shortcut
+
+So here's the obvious move. Add a symbol `P`, and one more rule.
+
+*If `Cz` is not a theorem, then `Pz` is a theorem.*
+
+Done. Primes captured. Right?
+
+No. And the reason why is the most important thing on this page.
+
+Think back over every rule you've met in this lab so far. Each one takes a string you already have, does something mechanical to its symbols, and hands you a new string. Double this. Drop those. Copy that run onto the end. You could follow any of them without understanding a thing, and that's the whole point of a formal system. The book's word for a rule like that is **typographical**.
+
+"`Cz` is not a theorem" isn't a string you have. It isn't a string at all. It's a claim about everything the C-system will ever produce, all of it, forever. You can't hold up an absence and apply a rule to it.
+
+If that sounds familiar, it should. It's [the MU puzzle](#/miu) again. A search for `MU` that came up empty hadn't told us "no." It had only told us "not yet." To get to "no," we had to step outside the system and reason about it. The shortcut is asking for that same step outside, and then passing it off as one more bit of symbol pushing.
+
+(But didn't the checker just tell you that `C-----` isn't a theorem? It did. It can, because the tq rule only ever makes strings longer, so there's only so much to look through. That's a decision procedure. It's me reasoning *about* the system. It isn't a rule *of* the system.)
+
+There's a second problem, and it's a little embarrassing for the shortcut. Look at the very first box in that row of theorems and gaps. `C-` is not a theorem. So the shortcut would hand you `P-`, and one is not a prime number.
+
+The holes aren't even exactly the primes.
+
+## Figure And Ground
+
+Here's a way to picture what's going on. Draw a shape on a sheet of paper in black ink. The shape is the **figure**. Everything you didn't ink is the **ground**.
+
+Usually the ground is just leftovers. Nobody designed it. It's whatever remained. But every so often the leftover space turns out to be a recognizable shape in its own right, and you can flip back and forth between seeing one and seeing the other.
+
+A formal system draws a figure too. Out of all the strings you could possibly write down, its theorems are the inked part. The non-theorems are the ground. So the question I started with can now be asked properly.
+
+**Is the ground of one formal system always the figure of some other formal system?**
+
+It would be tidy if the answer were yes. The answer is no. There are formal systems whose non-theorems can't be produced as the theorems of any formal system whatsoever. No amount of cleverness gets around it.
+
+I'm not going to prove that here, but I can tell you what it's tied to. Suppose you had both: one system that produces some collection of strings, and another that produces exactly the strings the first one leaves out. Then you could settle any string's fate by running both systems side by side and waiting. Sooner or later it has to turn up on one list or the other. That's a decision procedure.
+
+Turn that around. A system with *no* decision procedure must have a ground that no system can draw. Such systems exist, and the later parts of this lab are headed straight for one.
+
+The primes are not that kind of ground. They can be drawn as a figure. It just takes actual work.
+
+## The P-System
+
+How would you convince someone that five is prime? Not by pointing at something that's missing. You'd *do* something. You'd check that two doesn't go into five, and then three, and then four. Three positive facts, and you're done.
+
+That's how the P-system works. It's a fresh system, not built on top of tq, with five symbols: `P`, `D`, `N`, `F`, and the hyphen. It comes in three stages.
+
+Stage one is strings with `DND` in them.
+
+- **Axiom schema: `xyDNDx` is an axiom, whenever `x` and `y` are runs of hyphens.**
+- **Rule 1: If `xDNDy` is a theorem, then `xDNDxy` is a theorem.**
+
+Stage two is strings with `DF` in them.
+
+- **Rule 2: If `--DNDz` is a theorem, then `zDF--` is a theorem.**
+- **Rule 3: If `zDFx` is a theorem and `x-DNDz` is also a theorem, then `zDFx-` is a theorem.**
+
+Stage three is strings that start with `P`.
+
+- **Rule 4: If `z-DFz` is a theorem, then `Pz-` is a theorem.**
+- **Axiom: `P--`.**
+
+That's a lot more machinery than the C rule needed. Here it all is at once, deriving `P-----`.
+
+<Derivation of="P-----" />
+
+Rule 3 is something new for this lab, by the way. It needs *two* theorems at the same time. In every system up to now, each string came from exactly one earlier string, so a derivation was a path you could walk back along. Here a line can point back at two others.
+
+## Go Play Again
+
+Switch the sandbox over to the **P-system**. You add the axioms yourself, and it lists every rule that applies to the lines you've got.
+
+- Derive `P---`. It takes four lines.
+- Derive `P-----`, peeking at the derivation above as little as you can manage.
+- Try for `P----`, and notice exactly where you get stuck.
+
+## Reading It
+
+Now turn the reading on, and the three stages explain themselves.
+
+`-----DND--` says <Says of="-----DND--" />. The axiom schema is the plain fact that a bigger number never divides a smaller one. Rule 1 says that if *x* doesn't divide *y*, it doesn't divide *y* plus *x* either. Between them, they produce every true "does not divide" there is.
+
+`-----DF---` says <Says of="-----DF---" />, which means nothing from two through three divides five. Rule 2 starts the checking off at two. Rule 3 pushes the limit up by one, but only if you can show that the next number along doesn't divide either.
+
+Rule 4 is the payoff. When you've pushed the limit all the way up to one less than the number itself, there's nothing left to check. The number is prime.
+
+And `P--`? It has to be handed over as an axiom. There's nothing between two and one to check, so the rules have no way to reach it.
+
+So where did you get stuck on `P----`? You needed `--DND----`, and it isn't a theorem, because two *does* divide four. Notice that the system doesn't say so. It has no string that means "two divides four." It simply never produces the one that says otherwise.
+
+## What It Cost
+
+Go back to **Theorems and gaps** with the sandbox on the P-system. There's a second row now, and it fills in the holes in the first: 2, 3, 5, 7, 11. The primes, as a figure this time. (Except for that first box. `P-` isn't a theorem either. One sits in the ground of both systems, which is exactly where it belongs.)
+
+But look at what it took. The C-system got the composites with one rule bolted onto the tq-system. The P-system couldn't get the primes by bolting "not" onto the C-system. It had to start over and build a whole method for testing a number, stage by stage, out of nothing but string patterns.
+
+**Knowing how to draw a figure doesn't tell you how to draw its ground.** Sometimes you can work it out anyway, like here. Sometimes, as I said above, nobody can.
+
+And the silence is still there, just moved. The P-system will tell you five is prime. It will never tell you that nine isn't. It only fails to say that it is.
+
+Hold on to that. When this lab gets to a system strong enough to talk about numbers in general, the strings a system never gets around to saying anything about are going to matter a great deal.

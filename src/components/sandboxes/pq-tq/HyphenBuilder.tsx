@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { readTokens, type Interpretation } from '../../../systems/pq-tq/core/interpretation'
 import {
   pathTo,
@@ -11,6 +11,10 @@ import { HyphenStringView } from './HyphenStringView'
 interface HyphenBuilderProps<Op extends Operator, S extends string> {
   readonly system: HyphenSystem<Op, S>
   readonly interpretation: Interpretation | null
+  /** What to call the panel. */
+  readonly heading?: string
+  /** Something extra to show under the current string, such as what another system makes of it. */
+  readonly footer?: (current: S) => ReactNode
 }
 
 const MAX_AXIOM = 20
@@ -21,6 +25,8 @@ const MAX_LENGTH_CAP = 200
 export function HyphenBuilder<Op extends Operator, S extends string>({
   system,
   interpretation,
+  heading = 'Make a theorem',
+  footer,
 }: HyphenBuilderProps<Op, S>) {
   const [x, setX] = useState(2)
   const [current, setCurrent] = useState<DerivationNode<S>>(() => system.startFromAxiom(2))
@@ -41,7 +47,7 @@ export function HyphenBuilder<Op extends Operator, S extends string>({
   return (
     <section aria-labelledby={headingId} className="rounded-lg border border-stone-300 bg-white p-5">
       <h2 id={headingId} className="text-sm font-semibold tracking-wide text-stone-500 uppercase">
-        Make a theorem
+        {heading}
       </h2>
 
       <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
@@ -103,6 +109,8 @@ export function HyphenBuilder<Op extends Operator, S extends string>({
           limit is {lengthCap}.
         </p>
       )}
+
+      {footer?.(current.string)}
 
       <h3 className="mt-5 text-sm font-semibold">How you got here</h3>
       <ol className="mt-2 space-y-1">

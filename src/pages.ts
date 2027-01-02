@@ -1,20 +1,25 @@
-import type { ComponentType } from 'react'
-import { TntSandbox } from './components/sandboxes/tnt/TntSandbox'
-import { BloopFloopSandbox } from './components/sandboxes/bloop-floop/BloopFloopSandbox'
-import { CpSandbox } from './components/sandboxes/c-p/CpSandbox'
-import { MiuNumbersSandbox } from './components/sandboxes/miu/MiuNumbersSandbox'
-import { MiuSandbox } from './components/sandboxes/miu/MiuSandbox'
-import { PropCalcSandbox } from './components/sandboxes/prop-calc/PropCalcSandbox'
-import { PqSandbox } from './components/sandboxes/pq-tq/PqSandbox'
-import { TqSandbox } from './components/sandboxes/pq-tq/TqSandbox'
-import TntGuide from './content/tnt/guide.mdx'
-import BloopFloopGuide from './content/bloop-floop/guide.mdx'
-import CpGuide from './content/c-p/guide.mdx'
-import MiuNumbersGuide from './content/miu-numbers/guide.mdx'
-import MiuGuide from './content/miu/guide.mdx'
-import PropCalcGuide from './content/prop-calc/guide.mdx'
-import PqGuide from './content/pq/guide.mdx'
-import TqGuide from './content/tq/guide.mdx'
+import { lazy, type ComponentType } from 'react'
+
+/*
+ * Each guide and each sandbox is fetched the first time its page is opened,
+ * so that visiting one system doesn't mean downloading all of them.
+ */
+const TntSandbox = lazy(() => import('./components/sandboxes/tnt/TntSandbox').then((module) => ({ default: module.TntSandbox })))
+const BloopFloopSandbox = lazy(() => import('./components/sandboxes/bloop-floop/BloopFloopSandbox').then((module) => ({ default: module.BloopFloopSandbox })))
+const CpSandbox = lazy(() => import('./components/sandboxes/c-p/CpSandbox').then((module) => ({ default: module.CpSandbox })))
+const MiuNumbersSandbox = lazy(() => import('./components/sandboxes/miu/MiuNumbersSandbox').then((module) => ({ default: module.MiuNumbersSandbox })))
+const MiuSandbox = lazy(() => import('./components/sandboxes/miu/MiuSandbox').then((module) => ({ default: module.MiuSandbox })))
+const PropCalcSandbox = lazy(() => import('./components/sandboxes/prop-calc/PropCalcSandbox').then((module) => ({ default: module.PropCalcSandbox })))
+const PqSandbox = lazy(() => import('./components/sandboxes/pq-tq/PqSandbox').then((module) => ({ default: module.PqSandbox })))
+const TqSandbox = lazy(() => import('./components/sandboxes/pq-tq/TqSandbox').then((module) => ({ default: module.TqSandbox })))
+const TntGuide = lazy(() => import('./content/tnt/guide.mdx'))
+const BloopFloopGuide = lazy(() => import('./content/bloop-floop/guide.mdx'))
+const CpGuide = lazy(() => import('./content/c-p/guide.mdx'))
+const MiuNumbersGuide = lazy(() => import('./content/miu-numbers/guide.mdx'))
+const MiuGuide = lazy(() => import('./content/miu/guide.mdx'))
+const PropCalcGuide = lazy(() => import('./content/prop-calc/guide.mdx'))
+const PqGuide = lazy(() => import('./content/pq/guide.mdx'))
+const TqGuide = lazy(() => import('./content/tq/guide.mdx'))
 
 export interface SystemPage {
   /** Where the page lives, as the part of the URL after the #. */

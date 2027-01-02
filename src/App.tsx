@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import { HomePage } from './components/layout/HomePage'
 import { LearnExploreLayout } from './components/layout/LearnExploreLayout'
 import { PageTurner } from './components/layout/PageTurner'
@@ -38,12 +39,21 @@ function Page({ path }: { path: string }) {
     <LearnExploreLayout
       key={page.path}
       learn={
-        <>
+        <Suspense fallback={<Loading />}>
           <page.Guide />
           <PageTurner page={page} />
-        </>
+        </Suspense>
       }
-      explore={<page.Sandbox />}
+      explore={
+        <Suspense fallback={<Loading />}>
+          <page.Sandbox />
+        </Suspense>
+      }
     />
   )
+}
+
+/** Shown for the moment it takes a page's guide or sandbox to arrive. */
+function Loading() {
+  return <p className="font-sans text-sm text-stone-500">Loading…</p>
 }

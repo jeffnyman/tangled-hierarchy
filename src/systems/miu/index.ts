@@ -1,3 +1,4 @@
+export * from './arithmetize'
 export * from './decide'
 export * from './derivation'
 export * from './rules'

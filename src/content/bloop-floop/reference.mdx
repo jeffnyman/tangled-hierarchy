@@ -1,0 +1,57 @@
+## Language Reference
+
+The book teaches these two languages by example. It never gives a complete grammar, and a lot of small questions are left open. To build an interpreter I had to answer all of them.
+
+**Everything in this section is my interpretation, not the book's.** Where I've added something the book's examples don't show, I say so.
+
+### Writing A Program
+
+- **Case and spacing don't matter.** `loop` is the same as `LOOP`, and you can break lines wherever you like. I write everything in capitals because the book does.
+- **The assignment arrow is typed `<=`.** The book prints an arrow. A `⇐` works too.
+- **Multiplication is `×` or `*`.**
+- **Names** start with a letter and are made of letters, digits, and hyphens. A procedure's name can end in a question mark. A parameter's name can't have a hyphen or a question mark in it.
+- **Every statement ends in a semicolon.** After the `END` of a block inside another block, the semicolon is optional, because the book's own examples have it both ways.
+- **A procedure ends with a period** after its last `END`.
+- **There are no comments.** The book doesn't have any, so I didn't invent a way to write them.
+
+### Numbers
+
+- Every number is a whole number, zero or more. There are no negatives and no fractions.
+- The only arithmetic is `+` and `×`. Multiplication is done before addition. You can use parentheses to group, which is my addition.
+- The language puts no limit on how big a number can get. My interpreter does: **10,000 digits**. Past that, the program stops with a message. That's there to protect your browser, and it isn't part of the language.
+
+### OUTPUT And CELLs
+
+- `OUTPUT` starts at 0. In a procedure whose name ends in a question mark, it starts at `NO`.
+- Every `CELL` starts at 0. There are as many as you want.
+- A `CELL` is picked out by a number written into the program, like `CELL(0)`. You can't compute which one you mean, so `CELL(N)` is an error.
+- Each time a procedure is called, it gets a fresh `OUTPUT` and fresh `CELL`s. Nothing it does to them is visible to whoever called it, except the `OUTPUT` it hands back.
+- A `CELL` only ever holds a number, never a `YES` or `NO`.
+
+### Conditions
+
+- Two numbers can be compared with `=`, `<`, or `>`.
+- A call to a procedure that ends in a question mark is a condition all by itself.
+- Conditions can be combined inside braces with `AND`, `OR`, and `NOT`. The book's examples only need `AND`. The other two are my additions. `AND` is done before `OR`, and you can nest braces to group.
+- `IF` is followed by exactly one statement or exactly one block. There is no `ELSE`.
+
+### Loops And Jumps
+
+- **The number of times a loop runs is worked out once, when the loop starts.** Changing a `CELL` that was used to compute it makes no difference afterward.
+- `LOOP N TIMES` and `LOOP AT MOST N TIMES` run exactly the same way. The words `AT MOST` are a courtesy to the reader, warning that the loop might be cut short. I don't require them.
+- `QUIT BLOCK n` jumps to the end of block *n*. If that block is the body of a loop, the loop carries on with its next time around. `QUIT BLOCK 0` ends the procedure.
+- `ABORT LOOP n` stops the loop whose body is block *n*, for good.
+- Both have to be inside the block they name, and `ABORT` has to name the body of a loop.
+- Every block in a procedure needs a different number.
+- `MU-LOOP` is only allowed in FlooP.
+
+### Procedures
+
+- **A procedure has to be defined before anything calls it.** That means it can't call itself, and two procedures can't call each other.
+- A procedure whose name ends in a question mark answers `YES` or `NO`. Any other procedure answers with a number.
+- Procedures are only ever handed numbers.
+- All of this is checked before the program runs. Mixing up a number with a `YES` or `NO` is reported as a mistake in the program, with a line number, and nothing gets run.
+
+### What Counts As A Step
+
+The sandbox counts steps, and a step is one thing happening: a statement being carried out, a loop starting or going around again, or a procedure being entered. The count is there so you can compare runs. It isn't a measurement of anything the book defines.

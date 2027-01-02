@@ -1,0 +1,163 @@
+import Reference from './reference.mdx'
+
+# BlooP And FlooP
+
+Everything in this lab so far has been a formal system. Symbols, rules, theorems.
+
+These two are programming languages. Small ones, invented for the book, and you'd never want to write anything real in either. So what are they doing in a lab about Gödel?
+
+They're here because of a phrase I've been using freely: **decision procedure**. A test that always gives you an answer. The MIU-system has one. The Propositional Calculus has one. But I've never said what a "procedure" is, or what "always" costs. These two languages are a way of finding out, and the whole difference between them comes down to one kind of loop.
+
+## BlooP
+
+Here's a complete BlooP program. It's the book's, and it does subtraction.
+
+```
+DEFINE PROCEDURE "MINUS" [M,N]:
+BLOCK 0: BEGIN
+    IF M < N, THEN:
+    QUIT BLOCK 0;
+    LOOP AT MOST M + 1 TIMES:
+    BLOCK 1: BEGIN
+        IF OUTPUT + N = M, THEN:
+        ABORT LOOP 1;
+        OUTPUT <= OUTPUT + 1;
+    BLOCK 1: END;
+BLOCK 0: END.
+```
+
+You might wonder why subtraction needs a program. It's because BlooP starts out with almost nothing. It can add. It can multiply. It can compare two numbers. That's it. Everything else has to be built.
+
+So look at how this builds it. `OUTPUT` is the answer the procedure will hand back, and it starts at zero. The loop nudges it up by one each time around. As soon as `OUTPUT` plus `N` equals `M`, the job's done, and `ABORT LOOP 1` stops the loop. It finds the answer to "what's *M* minus *N*?" by asking "what do I have to add to *N* to get *M*?" over and over.
+
+A few other things you'll need to read these programs:
+
+- **`CELL(0)`, `CELL(1)`, and so on** are scratch space. Each one holds a number, and each starts at zero.
+- **`QUIT BLOCK n`** skips to the end of block *n*. Quitting block 0 ends the procedure. (That's what the first two lines do. If `M` is smaller than `N`, there's no answer to find, so it gives up and hands back zero.)
+- **A procedure whose name ends in a question mark** answers `YES` or `NO` and starts out at `NO`.
+- **Procedures can call other procedures**, but only ones defined earlier in the program.
+
+There's a fuller account at the bottom of this page.
+
+## Go Play
+
+The sandbox has `MINUS` loaded. Press **Run**.
+
+Then press **Step** a few times and watch **Where it is**. It shows you the line that's about to run and what every `CELL` and `OUTPUT` is holding. This is the best way I know to get a feel for the language.
+
+Then load `PRIME?`. Two things to try:
+
+- Step through it far enough to see one procedure waiting on another, three deep.
+- Ask it whether 1 is prime. (It says `YES`. That's the procedure as the book prints it, and I've left it alone. Have a look at the program and see if you can spot why.)
+
+And go ahead and break something. Delete a semicolon, or change a `BLOCK 1: END` to `BLOCK 2: END`. The sandbox will tell you what it thinks you did.
+
+## Why It Always Finishes
+
+Now look at that loop again: `LOOP AT MOST M + 1 TIMES`.
+
+Every loop in BlooP has to say, right at the top, the most times it can go around. That number gets worked out once, before the loop starts, and nothing the loop does afterward can change it. You can leave early. You can't stay late.
+
+That one restriction, plus the rule about only calling procedures defined earlier, gives you a guarantee.
+
+**Every BlooP program finishes. Every one, on every input.**
+
+There's no cleverness in that. A loop with a limit ends. A loop inside a loop with a limit ends. And since a procedure can only call ones above it, a chain of calls can't go around in a circle. It has to run out.
+
+So a BlooP test is a decision procedure in the strongest sense. Ask it a question and you will get a `YES` or a `NO`. That's what "always" means, finally.
+
+(It doesn't mean *soon*. Load `TWO-TO-THE-THREE-TO-THE` and feed it 3, then 5, then 9. Guaranteed to finish is a very different promise from guaranteed to be reasonable.)
+
+## What BlooP Can't Do
+
+So here's the obvious question. If a calculation can be done at all, by any step-by-step method, can it be done in BlooP?
+
+No. And the argument is short enough to give.
+
+A BlooP program is a finite piece of text. So you can line them all up: shortest first, and alphabetical among programs of the same length. Throw out everything that isn't a proper procedure taking one number and handing back a number. What's left is an endless list, and every such BlooP procedure is on it somewhere. Number them: procedure 0, procedure 1, procedure 2, and so on.
+
+Now I'll define a new calculation. Given a number *N*, find procedure *N* on the list, run it on *N*, and add 1 to whatever it says.
+
+Can that be carried out? Sure. Finding procedure *N* is tedious but mechanical. Running it is guaranteed to finish, because it's BlooP. Adding 1 is adding 1.
+
+Is it on the list? It can't be. It disagrees with procedure 0 about the number 0. It disagrees with procedure 1 about the number 1. It disagrees with *every* procedure on the list about at least one number, which is the number of that procedure.
+
+**So here's something you can compute, step by step, with no guesswork, that no BlooP program computes.**
+
+Keep that trick in mind, by the way. Walking down a list and disagreeing with each thing on it about itself is one of the most useful moves in all of this, and it's about to come back.
+
+## FlooP
+
+What's missing from BlooP is a way to say "keep going until you find it," without knowing ahead of time how long that will take. So FlooP adds exactly that, and nothing else.
+
+```
+DEFINE PROCEDURE "SQUARE-ROOT" [N]:
+BLOCK 0: BEGIN
+    MU-LOOP:
+    BLOCK 1: BEGIN
+        IF OUTPUT × OUTPUT = N, THEN:
+        ABORT LOOP 1;
+        OUTPUT <= OUTPUT + 1;
+    BLOCK 1: END;
+BLOCK 0: END.
+```
+
+A `MU-LOOP` has no limit. It goes around until something inside it says `ABORT`.
+
+Load `SQUARE-ROOT` and run it on 49. It counts up, finds 7, and stops.
+
+Now run it on 50.
+
+Let it go for a bit. Watch the step counter. Then think about what it's doing. It's looking for a whole number whose square is 50. There isn't one. There's nothing in the program that will ever notice that. It will check 8, and 9, and ten million, and it will go on checking for as long as you let it.
+
+Press **Pause**. Press **Reset**. (Those work because the sandbox runs your program off to one side, a burst of steps at a time, and checks in between bursts whether you've had enough. Left to itself, FlooP would happily take your browser down with it.)
+
+## What That One Loop Costs
+
+With BlooP you could be sure of an answer. With FlooP you can't. Some programs finish on some inputs and not on others, and the language won't tell you which.
+
+Well, can't you just look at the program and work it out? `SQUARE-ROOT` is easy. It stops exactly when *N* is a perfect square.
+
+Now load `WONDROUS-STEPS`. It takes a number, halves it if it's even, triples it and adds one if it's odd, and repeats until it hits 1. Try 27. It wanders up past nine thousand before it comes down, and it gets there in 111 steps.
+
+Does it stop for every number? It has for every number anybody has ever tried. Nobody has been able to prove that it always will. This is a famous unsolved problem, and it's sitting inside a few lines of FlooP.
+
+`GOLDBACH-FAILURE` is worse. It stops if, and only if, there's an even number that isn't the sum of two primes. Whether one exists has been an open question since 1742.
+
+So "does this FlooP program ever stop?" is not a small question. Some of the hardest problems in mathematics are special cases of it.
+
+And it gets stronger than "hard." **There is no procedure, in FlooP or in anything else, that takes a program and an input and always correctly says whether it will stop.** That's called the halting problem, and I'll only sketch why.
+
+Suppose you had such a tester. Line up all the FlooP procedures, the way we lined up the BlooP ones, and play the same trick with one extra precaution. Given *N*, ask the tester whether procedure *N* stops when it's run on *N*. If it does, run it and add 1. If it doesn't, don't run it. Just answer 0.
+
+That calculation always finishes, and every step of it is mechanical. So it can be written in FlooP, which means it's on the list, at some number. Now run it on its own number. It's supposed to give an answer that's different from its own answer.
+
+That can't happen, and the only thing you assumed was the tester.
+
+## Why There's No GlooP
+
+BlooP couldn't do everything, so FlooP took a limit off. Is there a GlooP, one step further up, that can do things FlooP can't?
+
+Nobody has ever found one. Every serious attempt to pin down what "can be computed" means has landed on exactly the same collection of calculations, whether it came at it through machines reading a tape, or rules for rewriting symbols, or languages like this one. They all turn out to be FlooP in different clothes.
+
+The claim that it'll stay that way, that FlooP's power is what computing *is*, goes by the name of the **Church-Turing Thesis**. Notice the word. It's a thesis and not a theorem, because "what a person could work out by following a method" isn't a mathematical object you can prove things about. But it has held up for the better part of a century, and no one has a serious candidate for a counterexample.
+
+So GlooP is a myth. That's why you won't find it in this lab.
+
+## Back To Formal Systems
+
+I started by saying these two languages were here because of decision procedures. Here's how they connect.
+
+Take any formal system in this lab and ask "is this string a theorem?" You can always write a FlooP program for that question. It's a search. Try every derivation one step long, then every derivation two steps long, and keep going. If the string is a theorem, the search finds it and stops with a `YES`.
+
+If it isn't, the search never stops. That's the **Search from the inside** button on [the MIU-system's page](#/miu), and it's why it could only ever tell you "not yet."
+
+A decision procedure is the other kind of thing. It's a test that always finishes, with a `YES` or a `NO`. For the MIU-system there is one: count the `I`'s. Somebody had to step outside the system to find it, but once found, it's a loop with a limit.
+
+So every formal system comes with a question attached. **Is there a test for theoremhood that always finishes, or is an endless search the best anyone can do?**
+
+For the little systems here, there's always been a test. For a system strong enough to talk about arithmetic, there isn't. It isn't that nobody's been clever enough. There can't be one, for reasons that are a close cousin of the halting problem.
+
+That system is next.
+
+<Reference />

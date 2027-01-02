@@ -1,3 +1,5 @@
+import { PAGES } from '../../pages'
+
 export function HomePage() {
   return (
     <main className="mx-auto max-w-2xl px-6 py-16 font-serif text-stone-900">
@@ -8,59 +10,22 @@ export function HomePage() {
       </p>
 
       <h2 className="mt-12 text-2xl font-semibold tracking-tight">Start Here</h2>
-      <ul className="mt-4 space-y-4">
-        <li>
-          <a href="#/miu" className="text-lg font-semibold text-sky-800 underline">
-            The MIU-system
-          </a>
-          <p className="mt-1 leading-relaxed text-stone-700">
-            Three symbols, four rules, and one puzzle that can't be solved by following the rules.
-          </p>
-        </li>
-        <li>
-          <a href="#/pq" className="text-lg font-semibold text-sky-800 underline">
-            The pq-system
-          </a>
-          <p className="mt-1 leading-relaxed text-stone-700">
-            Three more symbols that mean nothing at all, right up until you can't help reading them.
-          </p>
-        </li>
-        <li>
-          <a href="#/tq" className="text-lg font-semibold text-sky-800 underline">
-            The tq-system
-          </a>
-          <p className="mt-1 leading-relaxed text-stone-700">
-            Change one small thing about the pq-system's rule, and addition turns into multiplication.
-          </p>
-        </li>
-        <li>
-          <a href="#/c-p" className="text-lg font-semibold text-sky-800 underline">
-            The C-system and P-system
-          </a>
-          <p className="mt-1 leading-relaxed text-stone-700">
-            Composite numbers are easy to capture. The primes are what's left over, and what's left
-            over turns out to be a much harder thing to get hold of.
-          </p>
-        </li>
-        <li>
-          <a href="#/prop-calc" className="text-lg font-semibold text-sky-800 underline">
-            The Propositional Calculus
-          </a>
-          <p className="mt-1 leading-relaxed text-stone-700">
-            A system with no axioms at all, where every theorem starts with "what if," and a
-            contradiction lets you prove anything.
-          </p>
-        </li>
-        <li>
-          <a href="#/miu-numbers" className="text-lg font-semibold text-sky-800 underline">
-            The MIU-system, in numbers
-          </a>
-          <p className="mt-1 leading-relaxed text-stone-700">
-            The same four rules, rewritten as arithmetic. It looks like a costume change, and it's
-            the idea everything after it depends on.
-          </p>
-        </li>
-      </ul>
+      <p className="mt-3 leading-relaxed text-stone-700">
+        The systems build on each other, so they're best taken in order.
+      </p>
+      <ol className="mt-6 space-y-5">
+        {PAGES.map((page, index) => (
+          <li key={page.path} className="grid grid-cols-[2rem_1fr]">
+            <span className="text-lg text-stone-400">{index + 1}.</span>
+            <div>
+              <a href={`#${page.path}`} className="text-lg font-semibold text-sky-800 underline">
+                {page.title}
+              </a>
+              <p className="mt-1 leading-relaxed text-stone-700">{page.blurb}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
       <p className="mt-6 leading-relaxed text-stone-700">More systems are on the way.</p>
 
       <p className="mt-16 text-sm text-stone-500">

@@ -109,7 +109,7 @@ export const SAMPLE_STRINGS: readonly { readonly text: string; readonly note: st
   { text: '∃b:(b+b)=a', note: 'Open: a is free. It says "a is even" without saying which a.' },
   { text: '∀a:∃b:b=Sa', note: 'Every number has a successor.' },
   { text: 'S0=0', note: 'Perfectly well-formed, and false. Well-formed only means it says something.' },
-  { text: '∀a:a=b∧b=a', note: "Not well-formed. There's a ∧ with no angle brackets." },
+  { text: '∀a:a=b∧b=a', note: 'The ∧ needs angle brackets around it and the two formulas it joins.' },
 ]
 
 /** A move the checker refuses, and the derivation it's refused in. */

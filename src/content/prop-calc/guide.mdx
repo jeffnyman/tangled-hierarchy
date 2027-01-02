@@ -1,0 +1,148 @@
+import { Derivation, Table } from './Examples'
+
+# The Propositional Calculus
+
+Every system in this lab so far has been about numbers, whether it knew it or not. Adding, multiplying, being prime.
+
+This one is after something different. It's trying to capture *reasoning*. Not reasoning about anything in particular, just the moves themselves: if this, then that. This and that. Not this.
+
+It's also the first system here with a real grammar, and the first with no axioms at all. Both of those turn out to matter.
+
+## What Counts As A Formula
+
+The symbols are `P`, `Q`, `R`, the prime `′`, the tilde `~`, the three connectives `∧`, `∨`, and `⊃`, and the angle brackets `<` and `>`. (Square brackets show up too, but only in derivations. I'll get to them.)
+
+Not every string of those symbols is worth anything. The ones that are get called **well-formed**, and there are exactly three ways to make one.
+
+- **`P`, `Q`, and `R` are well-formed.** They're called atoms. If three isn't enough, add primes: `P′`, `Q′′`, and so on.
+- **If `x` is well-formed, so is `~x`.**
+- **If `x` and `y` are well-formed, so are `<x∧y>`, `<x∨y>`, and `<x⊃y>`.**
+
+That's the whole grammar, and it's strict. Every connective gets its own pair of brackets, no exceptions. `<P∧Q>` is well-formed. `P∧Q` isn't. Neither is `<P∧Q∧R>`, because brackets hold exactly two things. You have to say which you mean, `<<P∧Q>∧R>` or `<P∧<Q∧R>>`.
+
+That's fussy, but it buys something. A well-formed string can only be taken apart one way.
+
+You don't need to go hunting for these symbols on your keyboard, by the way. Every box in the sandbox has a button for each one, and it understands shorthand too. Type `->` and you get `⊃`.
+
+As always, well-formed is not the same as theorem. `P` is well-formed. It is not a theorem, and it never will be.
+
+## The Rules
+
+There are nine.
+
+- **Joining.** If `x` and `y` are theorems, then `<x∧y>` is a theorem.
+- **Separation.** If `<x∧y>` is a theorem, then `x` and `y` are both theorems.
+- **Double-tilde.** The string `~~` can be deleted from any theorem. It can also be inserted into any theorem, as long as what you end up with is well-formed.
+- **Fantasy.** If `y` can be derived when `x` is assumed to be a theorem, then `<x⊃y>` is a theorem.
+- **Carry-over.** Inside a fantasy, any theorem from the reality one level up can be brought in and used.
+- **Detachment.** If `x` and `<x⊃y>` are both theorems, then `y` is a theorem.
+- **Contrapositive.** `<x⊃y>` and `<~y⊃~x>` are interchangeable.
+- **De Morgan's.** `<~x∧~y>` and `~<x∨y>` are interchangeable.
+- **Switcheroo.** `<x∨y>` and `<~x⊃y>` are interchangeable.
+
+Now look for the axioms.
+
+There aren't any. Every rule on that list starts from a theorem you already have, and you don't have one. In the MIU-system you were handed `MI`. Here you're handed nothing.
+
+So how does anything ever get started? One of those rules is not like the others.
+
+## The Fantasy Rule
+
+The fantasy rule lets you say "what if."
+
+You **push** into a fantasy by writing down any well-formed formula you like. Anything. That's your premise, and inside the fantasy you get to treat it as if it were a theorem. You apply rules to it, and to whatever comes out. When you've had enough, you **pop** back out.
+
+Here's the shortest useful one.
+
+<Derivation id="double-negation" />
+
+The square brackets mark the push and the pop. Everything between them happened inside the fantasy.
+
+What comes out of a fantasy is exactly one thing: the premise, a `⊃`, and the last line you reached. And look carefully at what that is and isn't. `P` is not a theorem. `~~P` is not a theorem. The theorem is `<P⊃~~P>`. The system hasn't claimed anything about `P`. It's only claimed that the one leads to the other.
+
+That's how you get something from nothing. You don't assert anything. You only ever report where an assumption would take you.
+
+Fantasies can go inside fantasies, which is where the carry-over rule comes in.
+
+<Derivation id="nested-fantasy" />
+
+Line 3 is the carry-over. Inside the inner fantasy I wanted to use `P`, but `P` lives one level out. So I brought in a copy.
+
+That only works in one direction. You can carry a line *into* a fantasy. You can never carry one *out*. If you think of a fantasy as a "what if," that's just common sense. Whatever held before you started supposing still holds while you suppose. But what you supposed doesn't become so just because you've stopped.
+
+## Go Play
+
+The sandbox is empty, because there are no axioms to put in it. Everything starts with **Push into a fantasy**.
+
+Click any line of your derivation and the sandbox lists everything the rules let you do with it. Here are a few things to try.
+
+- Load the finished derivation of `<P⊃~~P>`, then start over and build it yourself.
+- Derive `<<P∧Q>⊃<Q∧P>>`.
+- Derive `<P∨~P>`. It takes three lines, and one of them is the switcheroo rule.
+- Pop out of a fantasy, and then click a line that was inside it.
+
+One note on how I've read the book. It says outright that the double-tilde rule works anywhere inside a theorem. For the contrapositive, De Morgan's, and switcheroo rules it only says the two forms are "interchangeable." I've taken that the same way, so the sandbox will let you apply any of the four to a formula buried inside a line, not just to the line as a whole.
+
+## Reading It
+
+You've been reading it already. I'd be amazed if you haven't.
+
+Switch on **Read the symbols as words** and the sandbox makes it official: `∧` is "and," `∨` is "or," `⊃` is "if ... then," and `~` is "not."
+
+Under that reading, the rules stop being arbitrary. Joining says that if you've got one thing and you've got another, you've got both. Detachment says that if you know "if *x* then *y*," and you know *x*, then you know *y*. The contrapositive rule says "if it's raining, the street is wet" comes to the same thing as "if the street isn't wet, it isn't raining." Each rule is one small step that a careful person would accept without an argument.
+
+What about `P`, `Q`, and `R`? They don't get read as anything. They stand for statements. Any statements. The system never says which, and that's deliberate.
+
+So think about what a theorem is here. `<P∨~P>` reads as "*P* or not *P*." That's true if `P` stands for "it's raining." It's true if `P` stands for "the moon is made of cheese." It's true whatever you plug in, because it doesn't depend on `P` at all. It's true because of its *shape*.
+
+**The theorems of the Propositional Calculus are the statements that are true no matter what the atoms stand for.**
+
+## Stepping Outside, Again
+
+That last sentence isn't something the system says about itself. It's something you can see about the system by standing outside it. And, as with the MU puzzle, the view from outside comes with a shortcut.
+
+If a theorem is true whatever its atoms stand for, you can check for that directly. Each atom is either true or false. List every combination, work out how the formula comes out each time, and look down the last column.
+
+<Table of="<<P⊃Q>⊃<~Q⊃~P>>" />
+
+True every time, so it's a theorem. Now one that isn't.
+
+<Table of="<<P⊃Q>⊃<Q⊃P>>" />
+
+One bad row is enough. There's a way of filling in `P` and `Q` that makes it come out false, so no derivation of it exists. You could push and pop until the end of time and never land on it.
+
+That's a **decision procedure**, and it's what the **Is it a theorem?** panel in the sandbox runs. The table is called a truth table.
+
+Notice what it does and doesn't give you. It tells you *that* a derivation exists. It won't tell you what the derivation *is*. Those are two different kinds of knowing, and it's the same split the MIU-system had: working inside the system, and reasoning about it.
+
+(I'm asking you to take on trust that the table and the rules always agree. One half of that is easy to believe. Check the rules one at a time and you'll see that none of them can turn true things into a false one. The other half, that everything the table approves really can be derived, takes a proper argument, and I'm not going to make it here.)
+
+Enjoy the shortcut while it lasts. The next big system in this lab doesn't have one.
+
+## The Strange One
+
+There's one theorem I want you to look at before you go.
+
+<Derivation id="anything-from-a-contradiction" />
+
+Read the last line in words: if *P* and not *P*, then *Q*.
+
+`Q` has nothing to do with `P`. It wasn't mentioned anywhere until I dragged it in as the premise of the inner fantasy. And it could have been any formula at all. So this is what the system is telling you.
+
+**From a contradiction, anything follows.**
+
+That looks like a bug. Surely a sensible system would notice the contradiction and refuse to go on? This one doesn't. It can't notice anything. It applies rules.
+
+And the consequence is serious. Suppose you built a bigger system on top of these rules, one with axioms of its own, and suppose that somewhere in it both some `x` and `~x` turned out to be theorems. Then join them, detach, and every well-formed formula is a theorem. Every single one. A system that proves everything tells you nothing.
+
+So a system like that can't be a little bit inconsistent. Either it never contradicts itself, or it's worthless. Hold on to that, because it's the reason that "can this system contradict itself?" is about to become a question people care a great deal about.
+
+## What It Can't Do
+
+For all that, the Propositional Calculus is a small thing.
+
+It can't see inside an atom. "Two plus two is four" and "five is prime" are just `P` and `Q` to it, two blobs with no parts. It can tell you how statements hang together. It has nothing to say about what any of them are about. No numbers. No "every." No "there is."
+
+That's not a failure. It was never trying to do more. Think of it as an engine without a car.
+
+The car is coming. Typographical Number Theory takes every rule on this page, exactly as it stands, and adds the numbers. When this lab gets there, the fantasies and the carry-overs and the detachments will all still be going, and it'll be worth already having them in your hands.

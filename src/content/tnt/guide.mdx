@@ -1,0 +1,229 @@
+import { Derivation, Readings, Refused } from './Examples'
+
+# Typographical Number Theory
+
+Everything in this lab has been heading here.
+
+The pq-system could add. The tq-system could multiply. The P-system could pick out primes. Each of them did one thing, and each needed its own symbols and its own rules to do it. Then the Propositional Calculus came along and could reason, but it had nothing to reason about.
+
+Typographical Number Theory, or TNT, is what you get when you stop building one little system per idea. It's a single system that can state anything you like about the whole numbers, and then reason its way from some of those statements to others.
+
+It's also the system Gödel's theorem is about. So it's worth learning properly.
+
+## Numbers
+
+TNT has no digits. It has a symbol for zero, `0`, and a symbol `S` that you can read as "the successor of." That's enough.
+
+- `0` is zero.
+- `S0` is one.
+- `SS0` is two.
+- `SSS0` is three.
+
+And so on, for as long as you have patience. These are called **numerals**. Nobody would choose to write numbers this way, but look at what it buys you: there's exactly one way to write each number, and you never need a new symbol.
+
+## Terms
+
+A numeral names one particular number. To talk about numbers in general, you need **variables**. There are five letters for them, `a`, `b`, `c`, `d`, and `e`, and if you run out you add primes: `a′`, `a′′`, and as many more as you need.
+
+Then there's `+` and `·` for plus and times. Every one of them comes wrapped in parentheses along with the two things it joins. No exceptions.
+
+- `(a+b)`
+- `(SS0·a)`
+- `S(a+S0)`
+- `((a·b)+c)`
+
+Anything built this way is called a **term**. A term names a number. Which number may depend on what the variables are, but it's a number either way.
+
+A term doesn't *say* anything, though. `(S0+S0)` isn't true or false. It's just two.
+
+## Formulas
+
+To say something, you need an equals sign. Put one between two terms and you have the smallest kind of formula there is, called an **atom**.
+
+From there, everything from the Propositional Calculus carries straight over. A tilde negates. `∧`, `∨`, and `⊃` join two formulas, inside angle brackets as always.
+
+The new things are the two **quantifiers**. `∀a:` says "for every *a*." `∃a:` says "there is an *a* such that." They go in front of a formula, and they're where all the power comes from.
+
+Here are a few strings, with how each one reads. (The sandbox can do this for any string you type. Turn on **Read each line as a statement about numbers**, or use the **Is it well-formed?** box.)
+
+<Readings of={['(S0+S0)=SS0', '~S0=0', '∀a:(a+0)=a', '~∃a:(a·a)=SS0', '∀a:∃b:b=Sa', '<a=0⊃(a·b)=0>']} />
+
+Going the other way, from English into TNT, is a puzzle every time. How would you say that *b* is even? There's no word for "even." But you can say there's a number which, doubled, gives you *b*: `∃a:(SS0·a)=b`. How about "6 is not prime"? You'd say there are two numbers, each bigger than one, that multiply to six: `∃a:∃b:(SSa·SSb)=SSSSSS0`. (That `SSa` is a trick worth remembering. Whatever *a* is, `SSa` is at least two.)
+
+It's a very small vocabulary. You'll be surprised how much it can say.
+
+## Free And Quantified
+
+Look at these two.
+
+- `∃a:(SS0·a)=b`
+- `∀b:∃a:(SS0·a)=b`
+
+The first one says *b* is even. Is that true? It depends on *b*, and nobody's said what *b* is. The variable `b` is **free**, and a formula with a free variable is called **open**. An open formula isn't true or false. It's a property, waiting for a number to be a property of.
+
+The second one says every number is even. That *is* definite. It happens to be false, but it's a real claim. Every variable in it is governed by a quantifier, and the formula is **closed**.
+
+The formation rules care about this, in two ways.
+
+- **A quantifier has to have something to govern.** You can only put `∀a:` or `∃a:` in front of a formula in which `a` is free. So `∀b:a=a` isn't well-formed, and neither is `∀a:∃a:a=a`.
+- **A variable can't be free on one side of a connective and quantified on the other.** So `<a=0∧∀a:a=a>` isn't well-formed. It would be using one letter for two unrelated things.
+
+And one more time, because it never stops mattering: well-formed doesn't mean true, and it doesn't mean theorem. `S0=0` is perfectly well-formed.
+
+## The Axioms
+
+There are five.
+
+1. `∀a:~Sa=0`
+2. `∀a:(a+0)=a`
+3. `∀a:∀b:(a+Sb)=S(a+b)`
+4. `∀a:(a·0)=0`
+5. `∀a:∀b:(a·Sb)=((a·b)+a)`
+
+The first says zero isn't the successor of anything. You can't count up to it.
+
+The next two are all of addition. Adding zero changes nothing. And adding one more than *b* gives you one more than adding *b*. That's it. Every sum you've ever done follows from those two lines.
+
+The last two do the same for multiplication. Anything times zero is zero. And *a* times one more than *b* is *a* times *b*, plus another *a*.
+
+Does that seem like too little to build arithmetic on? It did to me. Keep going.
+
+## The Rules
+
+Every rule of the Propositional Calculus still works: joining, separation, double-tilde, the fantasy rule and carry-over, detachment, contrapositive, De Morgan's, and switcheroo. (If those are hazy, [that page](#/prop-calc) is the place to go first.)
+
+TNT adds these.
+
+- **Specification.** If `∀u:x` is a theorem, then so is `x`, and so is `x` with every `u` replaced by one and the same term. (There's a restriction. I'll get to it.)
+- **Generalization.** If `x` is a theorem and the variable `u` is free in it, then `∀u:x` is a theorem. (Also a restriction.)
+- **Interchange.** `∀u:~` and `~∃u:` are interchangeable, anywhere inside a theorem.
+- **Existence.** If a term appears in a theorem, any or all of its appearances can be replaced by a variable that doesn't appear anywhere else in the theorem, and `∃` with that variable goes on the front. (One more restriction.)
+- **Symmetry.** If `r=s` is a theorem, so is `s=r`.
+- **Transitivity.** If `r=s` and `s=t` are theorems, so is `r=t`.
+- **Add S.** If `r=t` is a theorem, so is `Sr=St`.
+- **Drop S.** If `Sr=St` is a theorem, so is `r=t`.
+- **Induction.** That one gets its own section.
+
+In those last few, `r`, `s`, and `t` stand for any terms at all.
+
+Specification and generalization are the pair to get comfortable with. Specification takes you from "every number" down to one case. Generalization takes you back up. Nearly every derivation is some of the first, some work in the middle, and then some of the second.
+
+## Go Play
+
+In the sandbox, load the finished derivation of `(S0+S0)=SS0`. Here it is.
+
+<Derivation id="one-plus-one" />
+
+Seven lines to add one and one.
+
+It's worth reading slowly, because it's the pattern for everything. Axiom 3 is about all numbers, so specify it down to the numbers you care about. That gets you as far as line 3, which says one plus one is the successor of one-plus-zero. Fine, but what's one plus zero? That's axiom 2's department. Specify that. Put an `S` on both sides so it lines up with line 3. Then transitivity joins the two.
+
+Now do one yourself. Press **Start over**, and try for `(S0+SS0)=SSS0`. Click an axiom to write it down. Click a line to see what you can do with it. When you need to specify with a term of your own, there's a box for that.
+
+It's longer than you'd like. That's normal. The system isn't trying to be convenient. It's trying to be so mechanical that nothing can slip through.
+
+## The Fine Print
+
+Three of those rules had restrictions. Each one is there because without it you could derive something false. So I'll show you the false thing each time.
+
+### Specification
+
+Here's a formula that says every number has a successor. It's true. (It isn't an axiom, so I've put it in a fantasy to have something to work with.)
+
+<Refused id="capture" />
+
+If that went through, you'd get `∃b:b=Sb`, which says some number is its own successor. The `b` in the term you put in was supposed to be your `b`, free to be anything. The moment it landed inside `∃b:`, that quantifier grabbed it.
+
+So: **the term you put in must not contain any variable that's quantified in the formula you're putting it into.**
+
+### Generalization
+
+Inside a fantasy, the premise is an assumption. Suppose the premise is about `a`.
+
+<Refused id="generalize-in-fantasy" />
+
+The premise says: suppose *a* is zero. That's a supposition about one number. If you could generalize on it, you'd have "every number is zero" on the very next line, and from there it's a short walk to popping out with a real theorem that says one equals zero.
+
+So: **inside a fantasy, no generalizing on a variable that's free in the fantasy's premise.**
+
+Notice what the restriction doesn't say. It doesn't say you can't generalize inside a fantasy at all. Any other variable is fine. And once you've popped, `a` is fine again too. The finished `<x⊃y>` is an honest theorem about every *a*, because the supposition is now inside it where it belongs.
+
+### Existence
+
+<Refused id="existence-under-a-quantifier" />
+
+That would give `∃b:∀a:(a+0)=b`: there's one particular number that every number equals. The `a` being replaced wasn't free. It belonged to the `∀a:`, and the new `∃b:` would be standing outside that, promising a single `b` before `a` has even been chosen.
+
+So: **a term can contain variables only if they're free where the term sits.**
+
+These three are the hardest part of TNT to get right, whether you're a person or a program. I've tried to make the sandbox explain itself every time it says no. Go try to sneak something past it.
+
+## Something's Missing
+
+Here's a family of theorems. Each is a few lines from the axioms, the same way one-plus-one was.
+
+- `(0+0)=0`
+- `(0+S0)=S0`
+- `(0+SS0)=SS0`
+- `(0+SSS0)=SSS0`
+
+There's no end to them, and the pattern couldn't be plainer. Zero plus anything is that thing. So this ought to be a theorem too:
+
+- `∀a:(0+a)=a`
+
+With the rules I've shown you so far, it isn't.
+
+That deserves a second look. It's not that it's hard to derive. It can't be done. Axiom 2 says `(a+0)=a`, with the zero on the right. Nothing says you can swap the two sides of a `+`. Every individual case can be ground out, one at a time, and the single statement that sums them all up is out of reach. (Its negation can't be derived either, for what that's worth.)
+
+A system like that has a hole in it. What's needed is a rule that lets you go from "I can see how every case follows from the one before" to "so it's true of all of them."
+
+## Induction
+
+That rule is **induction**, and it's the last one.
+
+Say you have a formula with a free variable `u` in it. Call it `X{u}`. If you can derive these two things:
+
+- `X{0/u}`, which is the formula with `0` put in for `u`. The first case.
+- `∀u:<X{u}⊃X{Su/u}>`, which says that whenever it holds for a number, it holds for the next one.
+
+then `∀u:X{u}` is a theorem.
+
+It's a row of dominoes. The first one falls. Each one knocks over the next. So they all fall. What makes it remarkable is that it's a *typographical* rule. The system doesn't picture any dominoes. It checks that two lines have the right shapes, and hands you a third.
+
+Here's the derivation that was out of reach a minute ago.
+
+<Derivation id="zero-plus" />
+
+Lines 4 through 7 are the fantasy: suppose it holds for `b`, and show it holds for `Sb`. Line 9 generalizes on `b`, which is allowed, because by then the fantasy is closed. Line 11 is the first case. Line 12 is induction, collecting.
+
+Load it in the sandbox and step back through it with **Undo**. Then try generalizing on `b` at line 5, while you're still inside, and see what you're told.
+
+## A Few Decisions Of Mine
+
+The book gives the rules and works examples. In turning that into a program that says yes or no, I had to settle a few things it leaves to common sense. **These are my readings, not the book's.**
+
+- **An axiom can be written down anywhere, including inside a fantasy.** Strictly, you'd write it outside and carry it over. That's two steps to do the work of one, and nothing is gained.
+- **Specification only works on a `∀` at the very front of a line.** It won't reach a quantifier buried deeper in.
+- **The equality and successor rules work on a whole line that's a bare equation.** To use one on an equation behind a `∀`, specify first and generalize after.
+- **Every line has to be well-formed.** That sounds too obvious to mention, but it has a consequence: joining two lines can be refused, and so can popping out of a fantasy, if the result would have a variable free on one side and quantified on the other.
+- **The four rules that say two forms are "interchangeable," and the double-tilde rule, work on any formula inside a line.** That's the same reading I took in the Propositional Calculus.
+
+## So Is That Everything?
+
+TNT can now state anything about whole numbers, and it has five axioms and a handful of rules for deriving some of those statements. The obvious question is the one I've asked of every system in this lab.
+
+**Which strings are theorems?**
+
+For the MIU-system there was a test. For the Propositional Calculus there was a test. Each time, you could step outside, find a trick, and answer in a fixed amount of work.
+
+For TNT, you can search. Try every derivation one line long, then two, then three. If a string is a theorem, you'll get to it eventually. If it isn't, you'll search forever. That's the unlimited kind of loop from [the page before this one](#/bloop-floop), and no amount of cleverness turns it into the limited kind. There is no decision procedure for TNT.
+
+All right, but here's a more modest hope. Take any closed formula. It's either true or false, as a statement about numbers. So surely either it or its negation is a theorem? That would make TNT **complete**: every truth about the whole numbers, derivable. And you'd want it to be **consistent** too: never deriving a thing and its negation both.
+
+That was the hope for systems like this one. It's a reasonable hope. After induction, it's hard to think of anything true that looks out of reach.
+
+It's wrong, though, and showing it's wrong takes one more idea. You've seen that idea once, in miniature. The strings of the MIU-system [turned into numbers](#/miu-numbers), and questions about strings turned into questions about arithmetic.
+
+TNT's strings can be turned into numbers too. And TNT is a system for making statements about numbers.
+
+That's next.

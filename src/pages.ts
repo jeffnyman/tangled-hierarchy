@@ -4,6 +4,7 @@ import { lazy, type ComponentType } from 'react'
  * Each guide and each sandbox is fetched the first time its page is opened,
  * so that visiting one system doesn't mean downloading all of them.
  */
+const GodelSandbox = lazy(() => import('./components/sandboxes/godel/GodelSandbox').then((module) => ({ default: module.GodelSandbox })))
 const TntSandbox = lazy(() => import('./components/sandboxes/tnt/TntSandbox').then((module) => ({ default: module.TntSandbox })))
 const BloopFloopSandbox = lazy(() => import('./components/sandboxes/bloop-floop/BloopFloopSandbox').then((module) => ({ default: module.BloopFloopSandbox })))
 const CpSandbox = lazy(() => import('./components/sandboxes/c-p/CpSandbox').then((module) => ({ default: module.CpSandbox })))
@@ -12,6 +13,7 @@ const MiuSandbox = lazy(() => import('./components/sandboxes/miu/MiuSandbox').th
 const PropCalcSandbox = lazy(() => import('./components/sandboxes/prop-calc/PropCalcSandbox').then((module) => ({ default: module.PropCalcSandbox })))
 const PqSandbox = lazy(() => import('./components/sandboxes/pq-tq/PqSandbox').then((module) => ({ default: module.PqSandbox })))
 const TqSandbox = lazy(() => import('./components/sandboxes/pq-tq/TqSandbox').then((module) => ({ default: module.TqSandbox })))
+const GodelGuide = lazy(() => import('./content/godel/guide.mdx'))
 const TntGuide = lazy(() => import('./content/tnt/guide.mdx'))
 const BloopFloopGuide = lazy(() => import('./content/bloop-floop/guide.mdx'))
 const CpGuide = lazy(() => import('./content/c-p/guide.mdx'))
@@ -99,6 +101,14 @@ export const PAGES: readonly SystemPage[] = [
       'One system that can state anything about the whole numbers, and reason about it. Five axioms, a handful of rules, and some fine print about variables.',
     Guide: TntGuide,
     Sandbox: TntSandbox,
+  },
+  {
+    path: '/godel',
+    title: 'Gödel Numbering',
+    blurb:
+      "Every string of TNT is a number, and TNT is a system for talking about numbers. Follow that far enough and you get a sentence that says it can't be proved.",
+    Guide: GodelGuide,
+    Sandbox: GodelSandbox,
   },
 ]
 

@@ -40,6 +40,7 @@ Here's what's up and running so far.
 - **The MIU-system, in numbers.** The MIU-system again, with its strings written as numbers and its rules written as arithmetic, side by side on the same derivation. This is the bridge to Gödel numbering.
 - **BlooP and FlooP.** Write and run programs in the book's two little languages, step through them a line at a time, and pause or stop one that's never going to finish.
 - **Typographical Number Theory.** Build derivations from the five axioms with a checker that enforces every rule, including the restrictions on variables, and check whether any string is well-formed.
+- **Gödel numbering.** Turn any string of TNT into a number and back, see a whole derivation as a single number, check whether two numbers form a proof-pair, and follow the construction of the sentence that says it can't be proved.
 
 The rest of the list above is still to come.
 

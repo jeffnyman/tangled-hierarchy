@@ -1,4 +1,6 @@
 export * from './examples'
 export * from './formula'
+export * from './godel'
 export * from './parser'
 export * from './proof'
+export * from './verify'

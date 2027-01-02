@@ -325,7 +325,8 @@ export interface Occurrence {
   readonly bound: readonly string[]
 }
 
-function termSize(term: Term): number {
+/** How many terms a term is made of, counting itself and everything inside it. */
+export function termSize(term: Term): number {
   switch (term.kind) {
     case 'zero':
     case 'variable':
@@ -473,4 +474,40 @@ export function readAloud(formula: Formula): string {
   }
 
   return unwrapped(inner(formula))
+}
+
+function renameInTerm(term: Term, names: ReadonlyMap<string, string>): Term {
+  switch (term.kind) {
+    case 'zero':
+      return term
+    case 'variable':
+      return variable(names.get(term.name) ?? term.name)
+    case 'successor':
+      return successor(renameInTerm(term.of, names))
+    default:
+      return { kind: term.kind, left: renameInTerm(term.left, names), right: renameInTerm(term.right, names) }
+  }
+}
+
+/** A copy of a formula with its variables renamed, free and quantified alike. */
+export function renameVariables(formula: Formula, names: ReadonlyMap<string, string>): Formula {
+  switch (formula.kind) {
+    case 'equals':
+      return equals(renameInTerm(formula.left, names), renameInTerm(formula.right, names))
+    case 'not':
+      return not(renameVariables(formula.operand, names))
+    case 'forall':
+    case 'exists':
+      return {
+        kind: formula.kind,
+        variable: names.get(formula.variable) ?? formula.variable,
+        body: renameVariables(formula.body, names),
+      }
+    default:
+      return {
+        kind: formula.kind,
+        left: renameVariables(formula.left, names),
+        right: renameVariables(formula.right, names),
+      }
+  }
 }

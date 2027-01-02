@@ -16,6 +16,7 @@ import {
   pathsOf,
   product,
   quantifiedVariables,
+  renameVariables,
   replaceAt,
   replaceOccurrences,
   sameFormula,
@@ -45,6 +46,14 @@ export const AXIOMS: readonly Formula[] = [
 ]
 
 export type AxiomNumber = 1 | 2 | 3 | 4 | 5
+
+/**
+ * The same five axioms in austere TNT, where a is the only letter and the
+ * second variable is a′. These are the spellings that have Gödel numbers.
+ */
+export const AUSTERE_AXIOMS: readonly Formula[] = AXIOMS.map((axiom) =>
+  renameVariables(axiom, new Map([['b', 'a′']])),
+)
 
 /**
  * The rules that swap one form for another, anywhere inside a line. The
@@ -119,7 +128,8 @@ export const RULES: readonly { readonly rule: RuleName; readonly statement: stri
 export type Move =
   | { readonly kind: 'push'; readonly premise: Formula }
   | { readonly kind: 'pop' }
-  | { readonly kind: 'axiom'; readonly axiom: AxiomNumber }
+  /** Writes down an axiom. With austere set, it's spelled with a′ where the usual spelling has b. */
+  | { readonly kind: 'axiom'; readonly axiom: AxiomNumber; readonly austere?: boolean }
   | { readonly kind: 'carry-over'; readonly line: number }
   | { readonly kind: 'joining'; readonly left: number; readonly right: number }
   | { readonly kind: 'separation'; readonly line: number; readonly side: 'left' | 'right' }
@@ -330,7 +340,7 @@ const list = (names: readonly string[]) =>
 function resultOf(proof: Proof, move: LineMove): Result<Formula, MoveError> {
   switch (move.kind) {
     case 'axiom': {
-      const axiom = AXIOMS[move.axiom - 1]
+      const axiom = (move.austere ? AUSTERE_AXIOMS : AXIOMS)[move.axiom - 1]
       if (!axiom) return fail('no-such-line', `There are five axioms, and ${move.axiom} isn't one of their numbers.`)
       return ok(axiom)
     }

@@ -51,6 +51,15 @@ export function HomePage() {
             contradiction lets you prove anything.
           </p>
         </li>
+        <li>
+          <a href="#/miu-numbers" className="text-lg font-semibold text-sky-800 underline">
+            The MIU-system, in numbers
+          </a>
+          <p className="mt-1 leading-relaxed text-stone-700">
+            The same four rules, rewritten as arithmetic. It looks like a costume change, and it's
+            the idea everything after it depends on.
+          </p>
+        </li>
       </ul>
       <p className="mt-6 leading-relaxed text-stone-700">More systems are on the way.</p>
 

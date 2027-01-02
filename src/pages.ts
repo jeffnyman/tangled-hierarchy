@@ -1,10 +1,12 @@
 import type { ComponentType } from 'react'
+import { BloopFloopSandbox } from './components/sandboxes/bloop-floop/BloopFloopSandbox'
 import { CpSandbox } from './components/sandboxes/c-p/CpSandbox'
 import { MiuNumbersSandbox } from './components/sandboxes/miu/MiuNumbersSandbox'
 import { MiuSandbox } from './components/sandboxes/miu/MiuSandbox'
 import { PropCalcSandbox } from './components/sandboxes/prop-calc/PropCalcSandbox'
 import { PqSandbox } from './components/sandboxes/pq-tq/PqSandbox'
 import { TqSandbox } from './components/sandboxes/pq-tq/TqSandbox'
+import BloopFloopGuide from './content/bloop-floop/guide.mdx'
 import CpGuide from './content/c-p/guide.mdx'
 import MiuNumbersGuide from './content/miu-numbers/guide.mdx'
 import MiuGuide from './content/miu/guide.mdx'
@@ -74,6 +76,14 @@ export const PAGES: readonly SystemPage[] = [
       "The same four rules, rewritten as arithmetic. It looks like a costume change, and it's the idea everything after it depends on.",
     Guide: MiuNumbersGuide,
     Sandbox: MiuNumbersSandbox,
+  },
+  {
+    path: '/bloop-floop',
+    title: 'BlooP and FlooP',
+    blurb:
+      "Two small programming languages that differ by a single kind of loop. One always finishes. The other can do more, and can't promise you anything.",
+    Guide: BloopFloopGuide,
+    Sandbox: BloopFloopSandbox,
   },
 ]
 

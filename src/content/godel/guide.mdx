@@ -1,0 +1,191 @@
+import { CodonTable, Codons, DerivationAsNumber, Num, Quine } from './Examples'
+
+# Gödel Numbering
+
+The last page ended on a hope. TNT can state anything about the whole numbers. Maybe it can also prove everything that's true about them.
+
+It can't. This page is why.
+
+Nothing on this page adds a rule or an axiom to TNT. The system stays exactly as it was. What changes is how you look at its strings, and you've seen the trick before.
+
+## The Same Trick, Scaled Up
+
+Back on [the MIU-system, in numbers](#/miu-numbers), I swapped each symbol for a digit. `M` became 3, `I` became 1, `U` became 0. A string turned into a number, a rule for changing strings turned into a rule for doing arithmetic, and "is `MU` a theorem?" turned into a question about the number 30.
+
+At the time it was a curiosity. The MIU-system has nothing to say about numbers, so nothing came of it.
+
+TNT has plenty to say about numbers. That's all it does.
+
+## The Codons
+
+TNT has twenty symbols, which is too many for one digit each. So each symbol gets three digits instead. A group of three is called a **codon**.
+
+<CodonTable />
+
+The particular numbers don't matter. Any table would do, as long as no two symbols share a codon and everybody agrees on it. This one is the book's, so that's the one I've used.
+
+Look at what's missing, though. There's an `a`, and no `b`, `c`, `d`, or `e`. The numbering is for a stripped-down spelling of TNT, called **austere**, that uses only `a` and primes. Where you'd have written `b`, you write `a′`. Nothing is lost. The extra letters were only ever a convenience.
+
+## Strings Become Numbers
+
+To number a string, replace each symbol with its codon and read the result as one long number.
+
+<Codons of="∀a:~Sa=0" />
+
+So axiom 1 is the number <Num of="∀a:~Sa=0" />. Not "is represented by." For the purposes of everything that follows, the string and the number are two ways of writing the same thing.
+
+A few things to notice.
+
+- **It goes both ways.** Chop a number into threes, look each one up, and you have the string back. Nothing is lost in either direction.
+- **Most numbers aren't the number of anything.** 7 isn't. Neither is 123,456. A Gödel number has to break into threes, and every three has to be in the table.
+- **The numbering doesn't care about well-formedness.** `=0)S(` has a number just as surely as axiom 1 does. Symbols go in, digits come out.
+
+## Go Play
+
+The first box in the sandbox is a string with its number underneath. Type in either one.
+
+- Load `S0=0` and look at its number. Then change the last digit of the number and see what the sandbox makes of it.
+- Type `∀b:b=b`. There's no codon for `b`, and the sandbox will offer to rewrite the string for you.
+- Load `0=0`, and at the end of its number add 611 and then 666 111 666. Then look up what 611 is.
+
+## Rules Become Arithmetic
+
+Here are two strings.
+
+<Codons of="0=0" />
+
+<Codons of="~~0=0" />
+
+The double-tilde rule takes you from the first to the second. That's a rule about symbols: put `~~` on the front.
+
+Now look only at the bottom rows. To get from <Num of="0=0" /> to <Num of="~~0=0" />, you take the first number and add 223,223 followed by nine zeros. That's a rule about numbers. It's multiplication by a power of ten and an addition, and a calculator could do it without knowing what a tilde is.
+
+Every rule of TNT goes the same way. Specification, detachment, induction, all of them. On one side it's shuffling symbols. On the other it's arithmetic, fiddlier than the MIU-system's, but the same kind of thing. (I haven't written them all out as arithmetic. They'd be long, and you'd learn nothing from them that the MIU version didn't show you.)
+
+## Derivations Become Numbers
+
+A derivation is a list of strings, so it can be one number too. That's what 611 is for. It's the codon for "next line."
+
+Here's the shortest derivation on the TNT page, the two lines that get you `~S0=0`.
+
+<DerivationAsNumber id="one-is-not-zero" />
+
+The square brackets that mark a fantasy have codons as well, so a derivation with fantasies in it is no harder. It's just longer.
+
+## Proof-Pairs
+
+Now take two numbers, and ask this about them.
+
+**Is the first one the number of a derivation, and the second one the number of that derivation's last line?**
+
+When the answer is yes, the two numbers are called a **proof-pair**.
+
+The second box in the sandbox answers that question for any two numbers you give it. Load a derivation and you'll see a proof-pair. Then change one digit anywhere in the first number. Most of the time it stops being a derivation at all, and the sandbox will show you the line that no longer follows.
+
+Here's the thing to hold on to. **That check always finishes.** Chop the number into lines. For each line, try every rule against the lines before it. There's a fixed number of rules and a fixed number of earlier lines, so you run out of things to try. Nothing about it is open-ended. In the terms of [the BlooP and FlooP page](#/bloop-floop), it's a job for bounded loops.
+
+Compare that with a different question about a single number.
+
+**Is this the number of a theorem?**
+
+A number like that is called a **TNT-number**. To find out whether you've got one, you need a first number to go with it, and nobody's handing you one. You'd have to go looking: try 1, try 2, try 3. If a partner exists, you'll find it. If not, you'll look forever. That's the unbounded kind of loop.
+
+So checking a proof is easy. Finding out whether there is one is the hard part. You probably knew that already, but now it's a statement about numbers.
+
+## TNT Talks About Itself
+
+Being a proof-pair is a property of two numbers. It's an odd property, and nobody would have thought to study it for its own sake. But it's arithmetic all the way down: digits, powers of ten, comparisons, bounded loops.
+
+And TNT is a language for stating properties of numbers.
+
+I'm going to tell you something now without proving it, because the proof is long and the result is what matters. **Any property of numbers that can be checked with bounded loops can be written as a formula of TNT.** Being prime can. Being a power of two can. And being a proof-pair can.
+
+So there's a formula of TNT, with two free variables, that is true of two numbers exactly when they're a proof-pair. Written out it would fill pages, so I'll abbreviate it:
+
+- `PROOF-PAIR{a,a′}`
+
+That isn't a new symbol. It's shorthand for a very long string made of the same twenty symbols as everything else.
+
+Now put a quantifier on the front.
+
+- `∃a:PROOF-PAIR{a,a′}`
+
+Read it as arithmetic and it says: there's a number that forms a proof-pair with `a′`. In other words, `a′` is a TNT-number.
+
+Read it the other way and it says: **the string whose number is `a′` is a theorem of TNT.**
+
+That's a formula of TNT making a claim about what TNT can prove. Nobody added anything to the system to make that possible. It was in there from the start, the way addition was in the pq-system before anyone decided to read it that way.
+
+## Feeding A Formula Its Own Number
+
+TNT can now talk about TNT's strings, by way of their numbers. What it needs is a way for one particular string to talk about *itself*.
+
+Here's the move that does it. Take any formula with `a` free in it. Work out the formula's own Gödel number. Then put the numeral for that number in for `a`.
+
+Start with `a=S0`. Its number is <Num of="a=S0" />. Put that in for `a`:
+
+<Quine of="a=S0" />
+
+That's a closed formula, so it says something definite. It says a certain twelve-digit number equals one. It's false. But look at what the number is. It's the formula's own number, or rather the number of the formula it was made from.
+
+The book calls this **arithmoquining**, after the philosopher W. V. O. Quine, who studied the same trick with sentences and quotation marks. The third box in the sandbox will do it to any formula you like.
+
+One more fact, of the same kind as before. Going from a formula's number to the number of its arithmoquine is a calculation on numbers, and a bounded one. So there's a formula of TNT for that too:
+
+- `ARITHMOQUINE{a,a′}`
+
+It's true exactly when `a′` is the number of the arithmoquine of the formula whose number is `a`.
+
+## The Sentence
+
+Now put the two long formulas together. Here's a formula with one free variable, `a`.
+
+```
+~∃a′:∃a′′:<PROOF-PAIR{a′,a′′}∧ARITHMOQUINE{a,a′′}>
+```
+
+Take it slowly. It says there are no numbers `a′` and `a′′` such that `a′′` is the arithmoquine of `a`, and `a′` is a derivation of `a′′`. Shorter: **the arithmoquine of `a` is not a theorem.**
+
+That's an open formula. It's a property a number might or might not have. Call its Gödel number *u*. I don't know what *u* is, and it doesn't matter. It's some particular enormous number.
+
+Now arithmoquine it. Put the numeral for *u* in for `a`.
+
+```
+~∃a′:∃a′′:<PROOF-PAIR{a′,a′′}∧ARITHMOQUINE{SSS…S0,a′′}>
+```
+
+That `SSS…S0` is the numeral for *u*, with *u* S's in it. This is a closed formula of TNT. Its name is **G**. What does it say?
+
+It says the arithmoquine of the formula numbered *u* is not a theorem.
+
+What is the arithmoquine of the formula numbered *u*? Look back two steps. It's the thing I just built. It's G.
+
+**G says that G is not a theorem of TNT.**
+
+## What Follows
+
+G is a string of TNT like any other. So ask the usual question. Is it a theorem?
+
+**Suppose it is.** Then it has a derivation, and that derivation has a number, and that number forms a proof-pair with G's number. That's a bounded fact about two particular numbers, and TNT is good at those. It can prove it. But then TNT can prove that a derivation of G exists, which is exactly what G denies. TNT would prove G and prove `~`G. It would be inconsistent, and a system like that proves everything and is worth nothing.
+
+**So suppose it isn't.** Then G is not a theorem of TNT. Which is what G says. So G is true.
+
+Put those together. **If TNT is consistent, then G is a true statement about whole numbers that TNT cannot prove.** And it can't prove `~`G either, since `~`G is false, and a system that proves false things about numbers is no better than an inconsistent one.
+
+That's Gödel's Incompleteness Theorem. TNT is incomplete. There's a hole in it, and G is sitting in the hole.
+
+The obvious repair is to add G as a sixth axiom. It's true, after all. So do that, and see what happens. You have a new system with a new axiom, so derivations are different, so being a proof-pair is a different property with a different formula. Run the whole construction again on the new system and out comes a new sentence, G′, which says of itself that it isn't a theorem of *that* system. Add G′, and there's a G′′. You can't close the hole. It's not a flaw in these five axioms. It comes with being a system this strong.
+
+How strong? Strong enough to do arithmetic, and mechanical enough that a derivation can be checked by a bounded procedure. Every system anyone would want for mathematics is both.
+
+## Back To The Beginning
+
+This lab started with a puzzle. Can you get from `MI` to `MU`?
+
+You couldn't settle that by working inside the MIU-system. No amount of applying rules would ever tell you no. You had to step outside, notice something about the count of `I`'s, and reason *about* the system.
+
+The same thing just happened, at full scale. TNT can't settle G. But you can. You know G is true, and you found that out by standing outside TNT and thinking about what it can and can't do. The MU puzzle was a small rehearsal for this.
+
+The difference is what the system is about. The MIU-system couldn't see itself. TNT is about numbers, its own strings can be taken as numbers, and so it can hold a sentence that looks straight back at it. The book has a name for a loop like that, where moving up through the levels of a system lands you back where you started. It calls it a Strange Loop.
+
+That's the main line of this lab, start to finish.

@@ -184,7 +184,7 @@ export const EXAMPLE_PROGRAMS: readonly ExampleProgram[] = [
     title: 'TWO-TO-THE-THREE-TO-THE',
     language: 'bloop',
     from: 'book',
-    note: 'Two raised to the power of three raised to the power of N. Every loop is bounded, so it always finishes, but try 3 and then 4 and watch how fast "always finishes" stops meaning "finishes soon."',
+    note: 'Two raised to the power of three raised to the power of N. Every loop is bounded, so it always finishes. But try 3, then 5, then 9, and look at the size of what comes back. "Always finishes" makes no promise about how big or how long.',
     source: TWO_TO_THE_THREE_TO_THE,
     procedure: 'TWO-TO-THE-THREE-TO-THE',
     inputs: ['2'],

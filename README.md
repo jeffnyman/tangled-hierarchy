@@ -38,6 +38,7 @@ Here's what's up and running so far.
 - **The C-system and P-system.** Two ways of going after the primes. One builds the composites on top of the tq-system and leaves the primes behind as gaps. The other derives the primes directly, a line at a time. Together they're the lab's introduction to figure and ground.
 - **The Propositional Calculus.** Build derivations with nested fantasies, type formulas without hunting for symbols, and check any formula against its truth table.
 - **The MIU-system, in numbers.** The MIU-system again, with its strings written as numbers and its rules written as arithmetic, side by side on the same derivation. This is the bridge to Gödel numbering.
+- **BlooP and FlooP.** Write and run programs in the book's two little languages, step through them a line at a time, and pause or stop one that's never going to finish.
 
 The rest of the list above is still to come.
 

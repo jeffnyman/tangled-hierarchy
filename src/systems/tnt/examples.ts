@@ -111,3 +111,41 @@ export const SAMPLE_STRINGS: readonly { readonly text: string; readonly note: st
   { text: 'S0=0', note: 'Perfectly well-formed, and false. Well-formed only means it says something.' },
   { text: '∀a:a=b∧b=a', note: "Not well-formed. There's a ∧ with no angle brackets." },
 ]
+
+/** A move the checker refuses, and the derivation it's refused in. */
+export interface Trap {
+  readonly id: string
+  /** What's being tried, in a few words. */
+  readonly attempt: string
+  readonly moves: readonly Move[]
+  readonly move: Move
+}
+
+/**
+ * The three places where TNT's rules have fine print about variables. Each
+ * is a move that looks reasonable and would let something false through.
+ */
+export const TRAPS: readonly Trap[] = [
+  {
+    id: 'capture',
+    attempt: 'Specification, putting b in for a',
+    moves: [push('∀a:∃b:b=Sa')],
+    move: specify(0, b),
+  },
+  {
+    id: 'generalize-in-fantasy',
+    attempt: 'Generalization on a',
+    moves: [push('a=0')],
+    move: { kind: 'generalization', line: 0, variable: 'a' },
+  },
+  {
+    id: 'existence-under-a-quantifier',
+    attempt: 'Existence, replacing the last a with b',
+    moves: [{ kind: 'axiom', axiom: 2 }],
+    move: { kind: 'existence', line: 0, occurrences: [3], variable: 'b' },
+  },
+]
+
+export function trapById(id: string): Trap | undefined {
+  return TRAPS.find((trap) => trap.id === id)
+}

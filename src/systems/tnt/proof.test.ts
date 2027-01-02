@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { EXAMPLES, exampleById } from './examples'
+import { EXAMPLES, exampleById, TRAPS } from './examples'
 import { format, numeral, product, successor, sum, ZERO, type Formula, type Path, type Term } from './formula'
 import { parseFormula, parseTerm } from './parser'
 import {
@@ -133,6 +133,20 @@ describe('the worked examples', () => {
       { kind: 'transitivity', first: 3, second: 16 }, // (SS0·S0)=SS0
     )
     expect(last(proof)).toBe('(SS0·S0)=SS0')
+  })
+})
+
+describe('the traps', () => {
+  it.each(TRAPS.map((trap) => [trap.id, trap] as const))('%s is refused', (_, trap) => {
+    expect(play(proofOf(...trap.moves), trap.move).ok).toBe(false)
+  })
+
+  it('are refused for the three different reasons', () => {
+    const kinds = TRAPS.map((trap) => {
+      const played = play(proofOf(...trap.moves), trap.move)
+      return played.ok ? 'allowed' : played.error.kind
+    })
+    expect(kinds).toEqual(['would-be-captured', 'free-in-premise', 'term-not-free'])
   })
 })
 
@@ -506,10 +520,10 @@ describe('optionsFor', () => {
   it('offers what can be done with an axiom', () => {
     expect(names(proofOf(axiom(1)), 0)).toEqual([
       'specification: ~Sa=0',
-      'joining: <∀a:~Sa=0∧∀a:~Sa=0>',
       'double-tilde: ~~∀a:~Sa=0',
       'double-tilde: ∀a:~~~Sa=0',
       'interchange: ~∃a:Sa=0',
+      'joining: <∀a:~Sa=0∧∀a:~Sa=0>',
     ])
   })
 

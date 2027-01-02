@@ -740,13 +740,11 @@ export function optionsFor(proof: Proof, index: number): Option[] {
     candidates.push({ kind: 'transitivity', first: index, second: other })
     candidates.push({ kind: 'detachment', premise: index, implication: other })
     candidates.push({ kind: 'induction', step: index, base: other })
-    candidates.push({ kind: 'joining', left: index, right: other })
 
     if (other !== index) {
       candidates.push({ kind: 'transitivity', first: other, second: index })
       candidates.push({ kind: 'detachment', premise: other, implication: index })
       candidates.push({ kind: 'induction', step: other, base: index })
-      candidates.push({ kind: 'joining', left: other, right: index })
     }
   })
 
@@ -757,6 +755,14 @@ export function optionsFor(proof: Proof, index: number): Option[] {
       }
     }
   }
+
+  // Joining goes last. Any two lines can be joined, so there's a lot of it,
+  // and it's rarely the thing being looked for.
+  proof.lines.forEach((_, other) => {
+    if (!isUsable(proof, other)) return
+    candidates.push({ kind: 'joining', left: index, right: other })
+    if (other !== index) candidates.push({ kind: 'joining', left: other, right: index })
+  })
 
   const options: Option[] = []
   const seen = new Set<string>()

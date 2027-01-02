@@ -30,12 +30,13 @@ Recursive sequences, Diagram G, and Typogenetics will slot in along the way.
 
 ## Where things stand
 
-Five systems are up and running so far.
+Six systems are up and running so far.
 
 - **The MIU-system.** Derive strings by hand, let a search hunt for a string on your behalf, and then see why no search was ever going to find `MU`.
 - **The pq-system.** Build theorems from any axiom, check whether any string is a theorem, and flip between different ways of reading the symbols to see where meaning comes from (and where it doesn't).
 - **The tq-system.** The pq-system's sibling, where one small change to the rule turns addition into multiplication. It shares the pq-system's sandbox.
 - **The C-system and P-system.** Two ways of going after the primes. One builds the composites on top of the tq-system and leaves the primes behind as gaps. The other derives the primes directly, a line at a time. Together they're the lab's introduction to figure and ground.
+- **The Propositional Calculus.** Build derivations with nested fantasies, type formulas without hunting for symbols, and check any formula against its truth table.
 
 The rest of the list above is still to come.
 

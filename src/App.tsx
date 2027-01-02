@@ -1,9 +1,11 @@
 import { HomePage } from './components/layout/HomePage'
 import { LearnExploreLayout } from './components/layout/LearnExploreLayout'
 import { SiteHeader } from './components/layout/SiteHeader'
+import { CpSandbox } from './components/sandboxes/c-p/CpSandbox'
 import { MiuSandbox } from './components/sandboxes/miu/MiuSandbox'
 import { PqSandbox } from './components/sandboxes/pq-tq/PqSandbox'
 import { TqSandbox } from './components/sandboxes/pq-tq/TqSandbox'
+import CpGuide from './content/c-p/guide.mdx'
 import MiuGuide from './content/miu/guide.mdx'
 import PqGuide from './content/pq/guide.mdx'
 import TqGuide from './content/tq/guide.mdx'
@@ -32,6 +34,8 @@ function Page({ path }: { path: string }) {
       return <LearnExploreLayout key="pq" learn={<PqGuide />} explore={<PqSandbox />} />
     case '/tq':
       return <LearnExploreLayout key="tq" learn={<TqGuide />} explore={<TqSandbox />} />
+    case '/c-p':
+      return <LearnExploreLayout key="c-p" learn={<CpGuide />} explore={<CpSandbox />} />
     default:
       return (
         <main className="mx-auto max-w-2xl px-6 py-16 font-serif text-stone-900">

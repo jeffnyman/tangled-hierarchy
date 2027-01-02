@@ -33,6 +33,15 @@ export function HomePage() {
             Change one small thing about the pq-system's rule, and addition turns into multiplication.
           </p>
         </li>
+        <li>
+          <a href="#/c-p" className="text-lg font-semibold text-sky-800 underline">
+            The C-system and P-system
+          </a>
+          <p className="mt-1 leading-relaxed text-stone-700">
+            Composite numbers are easy to capture. The primes are what's left over, and what's left
+            over turns out to be a much harder thing to get hold of.
+          </p>
+        </li>
       </ul>
       <p className="mt-6 leading-relaxed text-stone-700">More systems are on the way.</p>
 

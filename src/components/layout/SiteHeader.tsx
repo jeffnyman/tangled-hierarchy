@@ -6,6 +6,7 @@ const LINKS = [
   { path: '/miu', label: 'MIU-system' },
   { path: '/pq', label: 'pq-system' },
   { path: '/tq', label: 'tq-system' },
+  { path: '/c-p', label: 'C- and P-systems' },
 ] as const
 
 export function SiteHeader({ path }: SiteHeaderProps) {
@@ -15,7 +16,7 @@ export function SiteHeader({ path }: SiteHeaderProps) {
         <a href="#/" className="font-serif text-xl font-semibold tracking-tight text-stone-900">
           GEB Interactive Lab
         </a>
-        <nav aria-label="Systems" className="flex gap-6 text-sm">
+        <nav aria-label="Systems" className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
           {LINKS.map((link) => (
             <a
               key={link.path}

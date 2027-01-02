@@ -3,10 +3,12 @@ import { LearnExploreLayout } from './components/layout/LearnExploreLayout'
 import { SiteHeader } from './components/layout/SiteHeader'
 import { CpSandbox } from './components/sandboxes/c-p/CpSandbox'
 import { MiuSandbox } from './components/sandboxes/miu/MiuSandbox'
+import { PropCalcSandbox } from './components/sandboxes/prop-calc/PropCalcSandbox'
 import { PqSandbox } from './components/sandboxes/pq-tq/PqSandbox'
 import { TqSandbox } from './components/sandboxes/pq-tq/TqSandbox'
 import CpGuide from './content/c-p/guide.mdx'
 import MiuGuide from './content/miu/guide.mdx'
+import PropCalcGuide from './content/prop-calc/guide.mdx'
 import PqGuide from './content/pq/guide.mdx'
 import TqGuide from './content/tq/guide.mdx'
 import { useHashPath } from './router'
@@ -36,6 +38,10 @@ function Page({ path }: { path: string }) {
       return <LearnExploreLayout key="tq" learn={<TqGuide />} explore={<TqSandbox />} />
     case '/c-p':
       return <LearnExploreLayout key="c-p" learn={<CpGuide />} explore={<CpSandbox />} />
+    case '/prop-calc':
+      return (
+        <LearnExploreLayout key="prop-calc" learn={<PropCalcGuide />} explore={<PropCalcSandbox />} />
+      )
     default:
       return (
         <main className="mx-auto max-w-2xl px-6 py-16 font-serif text-stone-900">

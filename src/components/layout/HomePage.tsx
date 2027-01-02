@@ -42,6 +42,15 @@ export function HomePage() {
             over turns out to be a much harder thing to get hold of.
           </p>
         </li>
+        <li>
+          <a href="#/prop-calc" className="text-lg font-semibold text-sky-800 underline">
+            The Propositional Calculus
+          </a>
+          <p className="mt-1 leading-relaxed text-stone-700">
+            A system with no axioms at all, where every theorem starts with "what if," and a
+            contradiction lets you prove anything.
+          </p>
+        </li>
       </ul>
       <p className="mt-6 leading-relaxed text-stone-700">More systems are on the way.</p>
 

@@ -7,6 +7,7 @@ const LINKS = [
   { path: '/pq', label: 'pq-system' },
   { path: '/tq', label: 'tq-system' },
   { path: '/c-p', label: 'C- and P-systems' },
+  { path: '/prop-calc', label: 'Propositional Calculus' },
 ] as const
 
 export function SiteHeader({ path }: SiteHeaderProps) {
